@@ -444,7 +444,7 @@ function unitLessonsDone(u){ return u.lessons.every(l=>S.done[l.id]); }
 /* =================== audio: speech & sfx =================== */
 let VOICES=[];
 function loadVoices(){ try{ VOICES=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)); }catch(e){ VOICES=[]; } }
-if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=()=>{ const n=VOICES.length; loadVoices(); if(VOICES.length!==n && typeof curTab!=='undefined' && curTab==='settings') renderSettings(); }; }
 function chooseVoice(lang){
   if(lang && !/^es/.test(lang)){ try{ return speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(lang))||null; }catch(e){ return null; } }
   if(S.set.voice){ const v=VOICES.find(v=>v.name===S.set.voice); if(v) return v; }
@@ -452,9 +452,37 @@ function chooseVoice(lang){
   for(const p of pref){ const c=VOICES.filter(v=>v.lang.replace('_','-')===p); if(c.length) return c.find(v=>/google/i.test(v.name))||c[0]; }
   return VOICES[0]||null;
 }
-function say(text,{slow=false,lang='es'}={}){
-  if(!('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(text).replace(/…/g,'')); const v=chooseVoice(lang==='es'?null:lang); if(v){u.voice=v;u.lang=v.lang;} else u.lang = lang==='es'?'es-ES':lang; u.rate = slow?0.6:S.set.rate; speechSynthesis.speak(u); }catch(e){}
+let UTT=null, ttsMiss=0, ONL=null;
+function cleanTTS(t){ return String(t).replace(/…/g,'').replace(/\s+/g,' ').trim(); }
+function onlineSay(text,{slow=false}={}){
+  try{ ONL&&ONL.pause(); }catch(e){}
+  const t=cleanTTS(text).slice(0,190);
+  const a=new Audio(); a.referrerPolicy='no-referrer'; a.src=`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=es&ttsspeed=${slow?0.35:1}&q=${encodeURIComponent(t)}`;
+  a.playbackRate = slow?0.85:1; ONL=a;
+  a.play().catch(()=>{ toast('Couldn\'t play the voice. Check your volume and connection.'); });
+}
+function phoneSay(text,{slow=false,onFail}={}){
+  const ss=speechSynthesis;
+  const go=()=>{
+    const u=new SpeechSynthesisUtterance(cleanTTS(text)); UTT=u; // keep a reference (Chrome bug)
+    const v=chooseVoice(); if(v){u.voice=v;u.lang=v.lang;} else u.lang='es-ES';
+    u.rate = slow?0.6:S.set.rate; let started=false;
+    u.onstart=()=>{ started=true; ttsMiss=0; S.set.ttsOK=true; };
+    u.onerror=e=>{ if(started||e.error==='interrupted'||e.error==='canceled') return; onFail&&onFail(); onFail=null; };
+    try{ ss.resume(); }catch(e){}
+    ss.speak(u);
+    setTimeout(()=>{ if(!started && UTT===u && onFail){ try{ss.cancel();}catch(e){} onFail(); onFail=null; } }, 2200);
+  };
+  if(ss.speaking||ss.pending){ ss.cancel(); setTimeout(go,120); } else setTimeout(go,0);
+}
+function say(text,{slow=false}={}){
+  if(!text) return;
+  const mode=S.set.tts||'auto';
+  if(mode==='online' || !('speechSynthesis' in window)) return onlineSay(text,{slow});
+  phoneSay(text,{slow,onFail: mode==='phone'? ()=>toast('Phone voice didn\'t play. Try Voice engine: Online in Settings.') : ()=>{
+    ttsMiss++; onlineSay(text,{slow});
+    if(ttsMiss>=2 && !S.set.ttsOK){ S.set.tts='online'; save(); toast('Your phone\'s Spanish voice isn\'t working, so I\'ve switched to the online voice'); }
+  }});
 }
 let AC;
 function sfx(ok){ if(!S.set.sfx) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime; const notes= ok?[660,880]:[220,180];
@@ -932,20 +960,44 @@ async function pickModel(key){
   if(!ok.length) throw new Error('No suitable Gemini model found on your key.');
   S.set.model=ok[0].name.replace('models/',''); save(); return S.set.model;
 }
+let MODEL_LIST=null;
+async function listModels(key){
+  if(MODEL_LIST) return MODEL_LIST;
+  try{ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}}); if(!r.ok) return [];
+    const d=await r.json(); const ok=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent') && /gemini.*flash/.test(m.name) && !/image|tts|audio|live|embed|vision|exp|preview-\d\d-\d\d/.test(m.name));
+    ok.sort((a,b)=>{ const v=x=>parseFloat((x.name.match(/gemini-(\d+(\.\d+)?)/)||[0,0])[1]); return v(b)-v(a) || (/lite/.test(a.name)?1:0)-(/lite/.test(b.name)?1:0); });
+    MODEL_LIST=ok.map(m=>m.name.replace('models/','')); return MODEL_LIST; }catch(e){ return []; }
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function gemini(system, contents, {temp=0.6}={}){
   const key=geminiKey(); if(!key) throw new Error('NOKEY');
   if(!navigator.onLine) throw new Error('You\'re offline. The translator and chat need a connection.');
-  let model=S.set.model||DEFAULT_MODEL;
-  for(let attempt=0;attempt<2;attempt++){
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:temp,responseMimeType:'application/json'}})});
-    if(res.status===404 && attempt===0){ model=await pickModel(key); continue; }
-    if(!res.ok){ let m=''; try{ m=(await res.json()).error.message; }catch(e){} if(res.status===429) throw new Error('Gemini is busy (free-tier limit). Wait a minute and try again.'); if(res.status===400||res.status===403) throw new Error('Gemini rejected the key: '+(m||res.status)); throw new Error('Gemini error '+res.status+(m?': '+m:'')); }
-    const d=await res.json(); const parts=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
-    const txt=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').replace(/^```(json)?|```$/g,'').trim();
-    try{ return JSON.parse(txt); }catch(e){ const m=txt.match(/\{[\s\S]*\}/); if(m) return JSON.parse(m[0]); throw new Error('Unexpected reply from Gemini. Try again.'); }
+  const tried=new Set(); let model=S.set.model||DEFAULT_MODEL; let lastErr='';
+  for(let attempt=0;attempt<6;attempt++){
+    tried.add(model);
+    let res;
+    try{ res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:temp,responseMimeType:'application/json'}})}); }
+    catch(e){ lastErr='Network problem reaching Gemini.'; await sleep(800); continue; }
+    if(res.ok){
+      const d=await res.json(); const parts=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
+      const txt=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').replace(/^```(json)?|```$/g,'').trim();
+      if(!txt){ lastErr='Empty reply from Gemini.'; continue; }
+      if(model!==S.set.model){ S.set.model=model; save(); }
+      try{ return JSON.parse(txt); }catch(e){ const m=txt.match(/\{[\s\S]*\}/); if(m) return JSON.parse(m[0]); throw new Error('Unexpected reply from Gemini. Try again.'); }
+    }
+    let m=''; try{ m=(await res.json()).error.message; }catch(e){}
+    if(res.status===400&&/api key/i.test(m) || res.status===401 || res.status===403) throw new Error('Gemini rejected the key: '+(m||res.status));
+    lastErr = res.status===429 ? 'Gemini\'s free-tier limit was hit. Wait a minute and try again.' : res.status>=500 ? 'Gemini is very busy right now. Try again in a minute.' : 'Gemini error '+res.status+(m?': '+m:'');
+    // busy on the first try: wait a moment and retry the same model once
+    if(res.status>=500 && attempt===0){ await sleep(1200); tried.delete(model); continue; }
+    // otherwise move on to another model
+    const list=await listModels(key); const nxt=list.find(x=>!tried.has(x));
+    if(!nxt) break; model=nxt; toastOnce('Gemini busy, trying '+model+'…');
   }
+  throw new Error(lastErr||'Gemini didn\'t respond. Try again shortly.');
 }
+let _to=0; function toastOnce(t){ if(Date.now()-_to>4000){ _to=Date.now(); toast(t); } }
 function keyMissingHTML(){ return `<div class="card" style="border-color:#3d3311"><b>Add your Gemini API key</b><p class="muted small">The translator and chat use Google Gemini. Paste your key in Settings. It's stored only on this phone.</p><button class="btn ghost full" onclick="showTab('settings')">Open Settings</button></div>`; }
 
 /* =================== translate tab =================== */
@@ -1085,6 +1137,8 @@ function renderSettings(){
   <div class="card"><h3 style="font-size:22px">Voice</h3>
     <label class="f">Accent</label><div class="seg"><button data-acc="canary" class="${S.set.accent==='canary'?'on':''}">Canary-style</button><button data-acc="spain" class="${S.set.accent==='spain'?'on':''}">Mainland Spain</button></div>
     <p class="muted small" style="margin-top:-4px">Tenerife Spanish sounds closer to Latin American voices: "gracias" is GRA-syas, not GRA-thyas.</p>
+    <label class="f">Voice engine</label><div class="seg"><button data-tts="auto" class="${(S.set.tts||'auto')==='auto'?'on':''}">Auto</button><button data-tts="phone" class="${S.set.tts==='phone'?'on':''}">Phone</button><button data-tts="online" class="${S.set.tts==='online'?'on':''}">Online</button></div>
+    <p class="muted small" style="margin-top:-4px">Spanish voices found on this phone: <b>${voices.length}</b>. ${voices.length?'':'Install one: Android Settings → General management → Text-to-speech → Speech Services by Google → ⚙️ → Install voice data → Spanish. Until then the Online voice is used.'} Online uses Google's voice and needs a connection.</p>
     <label class="f">Specific voice</label><select id="sVoice"><option value="">Automatic</option>${voices.map(v=>`<option ${S.set.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
     <label class="f">Speed: <span id="rateV">${S.set.rate}</span></label><input type="range" id="sRate" min="0.6" max="1.2" step="0.05" value="${S.set.rate}" style="padding:0">
     <button class="btn ghost full" style="margin-top:12px" id="sTest">🔊 Test voice</button>
@@ -1102,13 +1156,14 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1 · units 1–3 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.1 · units 1–3 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
   $('#sVoice').onchange=e=>{ S.set.voice=e.target.value; save(); say('Hola, buenos días'); };
   $('#sRate').oninput=e=>{ S.set.rate=+e.target.value; $('#rateV').textContent=S.set.rate; save(); };
   $('#sTest').onclick=()=>say('Hola, ¿qué tal? Quisiera una caña, por favor.');
+  t.querySelectorAll('[data-tts]').forEach(b=>b.onclick=()=>{ S.set.tts=b.dataset.tts; S.set.ttsOK=false; ttsMiss=0; save(); renderSettings(); say('Hola, buenos días'); });
   $('#sSfx').onchange=e=>{ S.set.sfx=e.target.checked; save(); };
   $('#sSpk').onchange=e=>{ S.set.noSpeakUntil=e.target.checked?0:Date.now()+3650*864e5; save(); };
   $('#sLst').onchange=e=>{ S.set.noListenUntil=e.target.checked?0:Date.now()+3650*864e5; save(); };
