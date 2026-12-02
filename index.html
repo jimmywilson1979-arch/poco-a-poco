@@ -149,6 +149,10 @@ nav.bottom button.on span{filter:none}
 .fc .fd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .fc .fd>div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 2px;text-align:center;display:flex;flex-direction:column;gap:3px;font-size:12px}
 .fc .fi{font-size:26px}.fc .tp{font-size:18px;font-family:'Barlow Condensed'}
+.phone{background:#0b141a;border:1px solid #23313a;border-radius:16px;padding:10px 12px 14px;margin-bottom:16px;max-width:360px}
+.phone .ph{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #23313a;margin-bottom:10px}
+.phone .av{width:30px;height:30px;border-radius:50%;background:#ff6fae;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.phone .pm{background:#202c33;color:#e9edef;border-radius:4px 12px 12px 12px;padding:8px 11px;margin:6px 0;max-width:88%;font-size:16px}
 .board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
 .board .bt{color:#fff;font-size:18px;margin-bottom:6px}
 .board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
@@ -721,12 +725,66 @@ const COURSE = [
     ['El sábado vamos a la playa','On Saturday we\'re going to the beach','',{s:1,alt:['el sabado vamos a la playa'],enAlt:['On Saturday we are going to the beach','Saturday we go to the beach']}],
     ['Hoy es viernes','Today is Friday','',{s:1,enAlt:['It\'s Friday today']}]
   ], forecast:true}
+  ]},
+{ id:'u10', title:'Small talk', sub:'Family, work, likes & making plans', em:'💬', col:'#ff6fae',
+  lessons:[
+  { id:'u10l1', title:'Family', items:[
+    ['mi familia','my family','mee fa-MEE-lya'],
+    ['mi prometida','my fiancée','mee pro-meh-TEE-da',{enAlt:['my fiancee'],tip:'Prometido for a fiancé. After the wedding: mi mujer (my wife).'}],
+    ['mi mujer','my wife','mee moo-HER'],
+    ['mi hijo','my son','mee EE-ho',{tip:'The h is silent and the j is throaty: EE-ho.'}],
+    ['mi hija','my daughter','mee EE-ha'],
+    ['mis hijos','my children','mees EE-hos',{enAlt:['my kids','my sons']}],
+    ['mi hermano','my brother','mee er-MA-no'],
+    ['mi hermana','my sister','mee er-MA-na'],
+    ['Esta es mi familia','This is my family','',{s:1,alt:['esta es mi familia']}],
+    ['Esta es mi prometida','This is my fiancée','',{s:1,enAlt:['This is my fiancee']}],
+    ['¿Tienes hijos?','Do you have children?','',{s:1,alt:['tienes hijos'],enAlt:['Have you got kids?','Do you have kids?']}]
+  ]},
+  { id:'u10l2', title:'Where you\'re from & work', items:[
+    ['¿de dónde eres?','where are you from?','deh DON-deh EH-res',{alt:['de donde eres']}],
+    ['vivo en…','I live in…','VEE-vo en',{alt:['vivo en']}],
+    ['Gales','Wales','GA-les'],
+    ['el Reino Unido','the UK','el RAY-no oo-NEE-do',{enAlt:['the United Kingdom','UK']}],
+    ['¿a qué te dedicas?','what do you do?','a keh teh deh-DEE-kas',{alt:['a que te dedicas'],enAlt:['what do you do for a living?','what\'s your job?']}],
+    ['soy ingeniero','I\'m an engineer','soy een-heh-NYEH-ro',{enAlt:['I am an engineer']}],
+    ['trabajo de noche','I work nights','tra-BA-ho deh NO-cheh',{enAlt:['I work at night','I work night shifts']}],
+    ['un pueblo','a small town','oon PWEH-blo',{enAlt:['a village','a town']}],
+    ['Vivo en un pueblo pequeño en Gales','I live in a small town in Wales','',{s:1,alt:['vivo en un pueblo pequeno en gales'],enAlt:['I live in a little town in Wales','I live in a village in Wales']}],
+    ['Soy ingeniero y trabajo de noche','I\'m an engineer and I work nights','',{s:1,enAlt:['I am an engineer and I work nights','I\'m an engineer and I work at night']}],
+    ['¿De dónde eres tú?','Where are you from?','',{s:1,alt:['de donde eres tu']}]
+  ]},
+  { id:'u10l3', title:'Likes & hobbies', items:[
+    ['me gusta','I like','meh GOOS-ta',{tip:'Literally "it pleases me". Me gusta la playa = I like the beach.'}],
+    ['no me gusta','I don\'t like','no meh GOOS-ta',{enAlt:['I do not like']}],
+    ['me encanta','I love','meh en-KAN-ta',{enAlt:['I really love']}],
+    ['¿te gusta…?','do you like…?','teh GOOS-ta',{alt:['te gusta']}],
+    ['el fútbol','football','el FOOT-bol',{alt:['el futbol'],enAlt:['the football','soccer']}],
+    ['la música','music','la MOO-see-ka',{alt:['la musica'],enAlt:['the music']}],
+    ['viajar','to travel','vya-HAR',{enAlt:['travelling','travel']}],
+    ['la comida','food','la ko-MEE-da',{enAlt:['the food']}],
+    ['Me gusta mucho el fútbol','I like football a lot','',{s:1,alt:['me gusta mucho el futbol'],enAlt:['I really like football']}],
+    ['Me encanta Tenerife','I love Tenerife','',{s:1}],
+    ['¿Te gusta la playa?','Do you like the beach?','',{s:1,alt:['te gusta la playa']}]
+  ], signs:[['CONCIERTO HOY','Concert today','board'],['ENTRADA LIBRE','Free entry','open']]},
+  { id:'u10l4', title:'Plans & feelings', items:[
+    ['estoy de vacaciones','I\'m on holiday','es-TOY deh va-ka-SYO-nes',{enAlt:['I am on holiday','I\'m on vacation']}],
+    ['estoy cansado','I\'m tired','es-TOY kan-SA-do',{enAlt:['I am tired'],tip:'A woman says cansada.'}],
+    ['estoy contento','I\'m happy','es-TOY kon-TEN-to',{enAlt:['I am happy','I\'m pleased']}],
+    ['esta noche','tonight','ES-ta NO-cheh',{enAlt:['this evening']}],
+    ['¿quedamos?','shall we meet up?','keh-DA-mos',{alt:['quedamos'],enAlt:['shall we meet?']}],
+    ['¡qué bonito!','how lovely!','keh bo-NEE-to',{alt:['que bonito'],enAlt:['how pretty!','how nice!','how beautiful!']}],
+    ['¡que lo pases bien!','have a good time!','keh lo PA-ses byen',{alt:['que lo pases bien'],enAlt:['have fun!','enjoy yourself!']}],
+    ['¡buen viaje!','have a good trip!','bwen VYA-heh',{alt:['buen viaje'],enAlt:['have a nice trip!','safe travels!']}],
+    ['Estoy de vacaciones con mi familia','I\'m on holiday with my family','',{s:1,enAlt:['I am on holiday with my family']}],
+    ['Es mi primera vez en Tenerife','It\'s my first time in Tenerife','',{s:1,enAlt:['It is my first time in Tenerife']}],
+    ['¿Quedamos esta noche?','Shall we meet up tonight?','',{s:1,alt:['quedamos esta noche'],enAlt:['Shall we meet tonight?']}]
+  ], chatmsg:true}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Small talk','Family, work, likes & plans','💬'],
   ['Help & health','Pharmacy, doctor, emergencies','💊'],
   ['Real Tenerife','Canarian words, fiestas & Teide','🌋']
 ];
@@ -755,6 +813,10 @@ const FLIGHTS = { title:'Aeropuerto Tenerife Sur · Salidas', rows:[['EZY 6214',
 /* 5-day weather forecast used for reading exercises */
 const FORECAST = { title:'El tiempo en Tenerife Sur', days:[['Lunes','☀️','Sol','27°'],['Martes','⛅','Nubes y sol','25°'],['Miércoles','🌧️','Lluvia','21°'],['Jueves','💨','Viento','24°'],['Viernes','🌫️','Calima','31°']],
   qs:[['Which day will it rain?','Wednesday',['Monday','Thursday','Friday']],['What will the weather be on Thursday?','Windy',['Sunny','Rainy','Hazy']],['Which is the hottest day?','Friday',['Monday','Tuesday','Thursday']],['What is the temperature on Monday?','27°',['21°','25°','31°']],['What is forecast for Friday?','Calima (dusty haze)',['Rain','Snow','Clouds']]] };
+
+/* A message from a new friend, used for reading exercises */
+const CHATMSG = { from:'Carmen', msgs:['¡Hola James! 😊','¿Quedamos mañana a las ocho en la plaza?','Hay música en vivo 🎶','Trae a tu familia. ¡Hasta mañana!'],
+  qs:[['When does Carmen want to meet?','Tomorrow at eight',['Tonight at eight','Tomorrow at two','Today at noon']],['Where does she want to meet?','In the square',['At the beach','At the hotel','At the bus station']],['What is happening there?','Live music',['A football match','A market','A wedding']],['Who should James bring?','His family',['Some food','His passport','Nobody']]] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -978,6 +1040,7 @@ function genLesson(l){
   if(l.hotelcard) hotelQs(1).forEach(q=>rest.push(q));
   if(l.flights) flightQs(2).forEach(q=>rest.push(q));
   if(l.forecast) forecastQs(2).forEach(q=>rest.push(q));
+  if(l.chatmsg) chatMsgQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -1001,8 +1064,10 @@ function genTest(u){
   if(u.lessons.some(l=>l.hotelcard)) q.push(hotelQs(1)[0]);
   if(u.lessons.some(l=>l.flights)) q.push(flightQs(1)[0]);
   if(u.lessons.some(l=>l.forecast)) q.push(forecastQs(1)[0]);
+  if(u.lessons.some(l=>l.chatmsg)) q.push(chatMsgQs(1)[0]);
   return shuffle(q);
 }
+function chatMsgQs(n){ return shuffle(CHATMSG.qs).slice(0,n).map(([q,a,d])=>({type:'chatmsg',q,a,opts:shuffle([a,...d])})); }
 function forecastQs(n){ return shuffle(FORECAST.qs).slice(0,n).map(([q,a,d])=>({type:'forecast',q,a,opts:shuffle([a,...d])})); }
 function flightQs(n){ return shuffle(FLIGHTS.qs).slice(0,n).map(([q,a,d])=>({type:'flights',q,a,opts:shuffle([a,...d])})); }
 function hotelQs(n){ return shuffle(HOTELCARD.qs).slice(0,n).map(([q,a,d])=>({type:'hotelcard',q,a,opts:shuffle([a,...d])})); }
@@ -1242,6 +1307,14 @@ const RENDER={
   menu(ex,a){
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  chatmsg(ex,a){
+    const M=CHATMSG;
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="phone"><div class="ph"><span class="av">${esc(M.from[0])}</span><b>${esc(M.from)}</b><span class="muted small">en línea</span></div>${M.msgs.map(m=>`<div class="pm">${esc(m)}</div>`).join('')}</div>`;
+    if(canListen()){ const b=el('button',{class:'chip',style:'margin:-6px 0 14px'},'🔊 Hear the message'); b.onclick=()=>say(M.msgs.join(' ').replace(/[😊🎶]/g,'')); a.appendChild(b); }
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>16)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Quedamos = shall we meet, a las ocho = at eight, la plaza = the square, trae = bring.'));
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
   },
   forecast(ex,a){
@@ -1756,7 +1829,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v2.0 · units 1–9 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v2.1 · units 1–10 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
