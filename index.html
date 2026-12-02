@@ -187,6 +187,14 @@ nav.bottom button.on span{filter:none}
 .seg button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--muted)}
 .seg button.on{background:var(--sun);color:#1b1405}
 .trres .es{font-size:28px;font-family:'Barlow Condensed';font-weight:700;line-height:1.15}
+.photo{position:relative;border-radius:14px;overflow:hidden;background:#000;user-select:none}
+.photo img{display:block;width:100%}
+.tag{position:absolute;transform:translate(-50%,-50%);background:rgba(10,12,16,.84);border:2px solid var(--sun);color:#fff;font-weight:700;font-size:14px;padding:5px 10px;border-radius:999px;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis;z-index:2}
+.tag.sel{background:var(--sun);color:#1b1405;z-index:3}
+.tag.q{min-width:32px;font-size:16px}
+.hbox{position:absolute;border:3px solid var(--sun);border-radius:8px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);pointer-events:none;z-index:1}
+.ping{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:rgba(245,184,46,.6);animation:pulse2 .8s infinite;z-index:3}
+.photo .busy{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-weight:700;z-index:4}
 .pbrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .pbrow:last-child{border-bottom:0}
 .showbig{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
@@ -436,12 +444,67 @@ const COURSE = [
     ['Perdón, estoy perdido','Excuse me, I\'m lost','',{s:1,alt:['perdon estoy perdido'],enAlt:['Sorry, I\'m lost','Excuse me, I am lost']}],
     ['¿Dónde está la gasolinera?','Where is the petrol station?','',{s:1,alt:['donde esta la gasolinera'],enAlt:['Where is the gas station?']}]
   ], signs:[['CEDA EL PASO','Give way','yield'],['PROHIBIDO APARCAR','No parking','ban'],['APARCAMIENTO','Car park','road']]}
+  ]},
+{ id:'u5', title:'At the restaurant', sub:'Tables, ordering, allergies & Canarian dishes', em:'🍽️', col:'#c86bfa',
+  lessons:[
+  { id:'u5l1', title:'Getting a table', items:[
+    ['una mesa','a table','OO-na MEH-sa',{em:'🪑'}],
+    ['para dos','for two','PA-ra DOS',{enAlt:['for 2']}],
+    ['para cuatro','for four','PA-ra KWA-tro',{enAlt:['for 4']}],
+    ['¿tienen mesa?','do you have a table?','TYEH-nen MEH-sa',{enAlt:['have you got a table?']}],
+    ['la carta','the menu','la KAR-ta',{em:'📖',tip:'La carta is the full menu. El menú del día is the cheaper set menu of the day.'}],
+    ['una reserva','a reservation','OO-na reh-SER-va',{enAlt:['a booking']}],
+    ['en la terraza','on the terrace','en la teh-RA-sa',{enAlt:['outside','on the terrace outside']}],
+    ['dentro','inside','DEN-tro'],
+    ['Una mesa para dos, por favor','A table for two, please','',{s:1}],
+    ['¿Tienen mesa para cuatro?','Do you have a table for four?','',{s:1,enAlt:['Have you got a table for four?']}],
+    ['La carta, por favor','The menu, please','',{s:1}]
+  ], signs:[['RESERVADO','Reserved','closed'],['PLATO DEL DÍA','Dish of the day','board'],['COCINA','Kitchen','info']]},
+  { id:'u5l2', title:'Ordering food', items:[
+    ['de primero','for the starter','deh pree-MEH-ro',{enAlt:['for starter','as a starter','first course']}],
+    ['de segundo','for the main course','deh seh-GOON-do',{enAlt:['for main','as a main','main course']}],
+    ['el pescado','the fish','el pes-KA-do',{em:'🐟'}],
+    ['la carne','the meat','la KAR-neh',{em:'🥩'}],
+    ['el pollo','the chicken','el PO-yo',{em:'🍗'}],
+    ['la ensalada','the salad','la en-sa-LA-da',{em:'🥗'}],
+    ['la sopa','the soup','la SO-pa',{em:'🍲'}],
+    ['las patatas fritas','the chips','las pa-TA-tas FREE-tas',{em:'🍟',enAlt:['the fries','chips'],tip:'Chips are patatas fritas. The wrinkly Canarian potatoes are papas.'}],
+    ['¿qué lleva?','what\'s in it?','keh YEH-va',{alt:['que lleva'],enAlt:['what does it have in it?']}],
+    ['De primero, la sopa','For the starter, the soup','',{s:1,enAlt:['For starter, the soup','As a starter, the soup']}],
+    ['De segundo, el pescado','For the main course, the fish','',{s:1,enAlt:['For main, the fish','As a main, the fish']}],
+    ['Para mí, el pollo con patatas fritas','For me, the chicken with chips','',{s:1,alt:['para mi el pollo con patatas fritas']}]
+  ], setmenu:true},
+  { id:'u5l3', title:'Allergies & likes', items:[
+    ['soy alérgico a…','I\'m allergic to…','soy a-LER-hee-ko a',{alt:['soy alergico a'],enAlt:['I am allergic to'],tip:'A woman says soy alérgica. Worth knowing by heart if you have an allergy.'}],
+    ['los frutos secos','nuts','los FROO-tos SEH-kos',{em:'🥜',enAlt:['the nuts']}],
+    ['el marisco','shellfish','el ma-REES-ko',{em:'🦐',enAlt:['seafood','the shellfish']}],
+    ['sin gluten','gluten free','seen GLOO-ten',{enAlt:['without gluten']}],
+    ['vegetariano','vegetarian','veh-heh-ta-RYA-no'],
+    ['picante','spicy','pee-KAN-teh',{em:'🌶️',enAlt:['hot']}],
+    ['¿lleva…?','does it have…?','YEH-va',{alt:['lleva'],enAlt:['does it contain…?']}],
+    ['sin','without','seen'],
+    ['Soy alérgico a los frutos secos','I\'m allergic to nuts','',{s:1,alt:['soy alergico a los frutos secos'],enAlt:['I am allergic to nuts']}],
+    ['¿Lleva marisco?','Does it have shellfish?','',{s:1,alt:['lleva marisco'],enAlt:['Does it contain shellfish?','Does it have seafood?']}],
+    ['Sin picante, por favor','Not spicy, please','',{s:1,enAlt:['Without spice, please','No spice, please']}]
+  ], signs:[['SIN GLUTEN','Gluten free','open'],['APTO PARA VEGETARIANOS','Suitable for vegetarians','open']]},
+  { id:'u5l4', title:'Dessert & local dishes', items:[
+    ['el postre','dessert','el POS-treh',{enAlt:['the dessert','pudding']}],
+    ['el helado','ice cream','el eh-LA-do',{em:'🍨',enAlt:['the ice cream']}],
+    ['el flan','crème caramel','el FLAN',{em:'🍮',enAlt:['the flan','flan']}],
+    ['el mojo','mojo sauce','el MO-ho',{tip:'Canarian sauce: mojo rojo is red and spicy, mojo verde is green with coriander.'}],
+    ['el gofio','gofio','el GO-fyo',{tip:'Toasted grain flour, a Canarian staple. You\'ll find it in desserts, soups and even ice cream.'}],
+    ['el conejo','rabbit','el ko-NEH-ho',{tip:'Conejo en salmorejo (rabbit in a garlicky sauce) is a classic Tenerife dish.'}],
+    ['a la plancha','grilled','a la PLAN-cha',{enAlt:['on the grill','griddled']}],
+    ['¡qué rico!','how tasty!','keh REE-ko',{alt:['que rico'],enAlt:['delicious!','so tasty!','yummy!']}],
+    ['Estaba todo muy bueno','Everything was very good','',{s:1,enAlt:['It was all very good']}],
+    ['¿Me trae la cuenta, por favor?','Can you bring me the bill, please?','',{s:1,alt:['me trae la cuenta por favor'],enAlt:['Could you bring me the bill, please?','Can I have the bill, please?']}],
+    ['El pescado a la plancha, por favor','The grilled fish, please','',{s:1}]
+  ], setmenu:true}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['At the restaurant','Menus, ordering food, allergies','🍽️'],
   ['Shops & markets','Sizes, colours, bargains','🛍️'],
   ['Hotel & apartment','Checking in, problems, the pool','🏨'],
   ['Airport & travel','Check-in, gates, car hire','✈️'],
@@ -454,6 +517,10 @@ const COMING = [
 /* The bus station departures board used for reading exercises */
 const BOARD = { title:'Estación de guaguas · Salidas', rows:[
   ['110','Santa Cruz','09:30'],['111','Los Cristianos','10:15'],['343','Puerto de la Cruz','11:00'],['450','Aeropuerto Sur','11:45'],['473','Los Gigantes','12:20'] ] };
+
+/* Restaurant set menu (menú del día) used for reading exercises */
+const SETMENU = { title:'Restaurante El Puerto', price:'14,50 €', note:'Incluye pan, bebida y postre',
+  courses:[['Primero',['Sopa de verduras','Ensalada mixta']],['Segundo',['Pescado a la plancha','Pollo asado','Conejo en salmorejo']],['Postre',['Flan','Helado']]] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -662,6 +729,7 @@ function genLesson(l){
   if(l.prices && canListen()) shuffle(l.prices).slice(0,2).forEach(p=>rest.push({type:'price',p,all:l.prices}));
   if(l.menu) menuQs(2).forEach(q=>rest.push(q));
   if(l.board) boardQs(2).forEach(q=>rest.push(q));
+  if(l.setmenu) setMenuQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -680,7 +748,16 @@ function genTest(u){
   const pl=u.lessons.find(l=>l.prices); if(pl && canListen()) q.push({type:'price',p:pick(pl.prices),all:pl.prices});
   if(u.lessons.some(l=>l.menu)) q.push(menuQs(1)[0]);
   if(u.lessons.some(l=>l.board)) q.push(boardQs(1)[0]);
+  if(u.lessons.some(l=>l.setmenu)) q.push(setMenuQs(1)[0]);
   return shuffle(q);
+}
+function setMenuQs(n){
+  const C=Object.fromEntries(SETMENU.courses); const all=SETMENU.courses.flatMap(c=>c[1]); const qs=[];
+  qs.push({type:'setmenu',q:'How much is the menú del día?',a:SETMENU.price,opts:shuffle([SETMENU.price,'12,00 €','16,50 €','9,90 €'])});
+  const m=pick(C.Segundo); qs.push({type:'setmenu',q:'Which of these is a main course (segundo)?',a:m,opts:shuffle([m,...shuffle(all.filter(x=>!C.Segundo.includes(x))).slice(0,3)])});
+  const d=pick(C.Postre); qs.push({type:'setmenu',q:'Which of these is a dessert (postre)?',a:d,opts:shuffle([d,...shuffle(all.filter(x=>!C.Postre.includes(x))).slice(0,3)])});
+  const inc='Bread, a drink and dessert are included'; qs.push({type:'setmenu',q:'What does "Incluye pan, bebida y postre" mean?',a:inc,opts:shuffle([inc,'Bread and drinks cost extra','Dessert is not included','Only bread is free'])});
+  return shuffle(qs).slice(0,n);
 }
 function boardQs(n){
   const R=BOARD.rows, qs=[]; const others=(arr,x)=>shuffle(arr.filter(v=>v!==x)).slice(0,3);
@@ -911,6 +988,14 @@ const RENDER={
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
   },
+  setmenu(ex,a){
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(SETMENU.title)}</h3><div style="text-align:center;font-size:22px;color:#ffe9a8">Menú del día · ${esc(SETMENU.price)}</div>
+      ${SETMENU.courses.map(c=>`<div style="margin-top:8px;color:#ffe9a8;font-size:17px">${esc(c[0])}</div>${c[1].map(x=>`<div class="mr"><span>${esc(x)}</span></div>`).join('')}`).join('')}
+      <div style="text-align:center;margin-top:10px;font-size:17px;opacity:.85">${esc(SETMENU.note)}</div></div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>22)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Primero = starter, Segundo = main course, Postre = dessert. The menú del día is the best-value lunch in Spain.'));
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
   board(ex,a){
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="board"><div class="bt">🚌 ${esc(BOARD.title)}</div><div class="br bh"><span>Línea</span><span>Destino</span><span>Salida</span></div>${BOARD.rows.map(r=>`<div class="br"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
@@ -1130,12 +1215,14 @@ function keyMissingHTML(){ return `<div class="card" style="border-color:#3d3311
 let trDir='en', trSeg='tr', lastTr=null;
 function renderTranslate(){
   const t=$('#tab-translate');
-  let h=`<div class="row" style="margin:0 0 10px">${pico('map','cardpico')}<h1 style="font-size:32px">Translate</h1></div><div class="seg"><button data-seg="tr" class="${trSeg==='tr'?'on':''}">Translator</button><button data-seg="pb" class="${trSeg==='pb'?'on':''}">My phrases (${S.pb.length})</button></div>`;
+  let h=`<div class="row" style="margin:0 0 10px">${pico('map','cardpico')}<h1 style="font-size:32px">Translate</h1></div><div class="seg"><button data-seg="tr" class="${trSeg==='tr'?'on':''}">Translator</button><button data-seg="ph" class="${trSeg==='ph'?'on':''}">📷 Photo</button><button data-seg="pb" class="${trSeg==='pb'?'on':''}">Phrases (${S.pb.length})</button></div>`;
   if(trSeg==='tr'){
     if(!geminiKey()) h+=keyMissingHTML();
     h+=`<div class="seg" style="margin-bottom:10px"><button data-dir="en" class="${trDir==='en'?'on':''}">English → Spanish</button><button data-dir="es" class="${trDir==='es'?'on':''}">Spanish → English</button></div>
     <textarea id="trIn" rows="3" placeholder="${trDir==='en'?'What do you want to say? e.g. Can we have a table for four?':'Type or say the Spanish you heard or read'}"></textarea>
     <div class="row" style="margin:10px 0 16px"><button class="iconbtn" id="trMic" title="Speak">🎤</button><div class="sp"></div><button class="btn" id="trGo">Translate</button></div><div id="trOut"></div>`;
+  } else if(trSeg==='ph'){
+    h+=photoHTML();
   } else {
     if(!S.pb.length) h+=`<div class="card muted">Phrases you save with ⭐ in the translator appear here. They also join your practice sessions.</div>`;
     else h+=`<div class="card">${S.pb.slice().reverse().map(p=>`<div class="pbrow"><button class="speak sm" data-say="${esc(p.es)}">🔊</button><div class="sp"><b>${esc(p.es)}</b><div class="muted small">${esc(p.en)}${p.say?` · <span class="say">${esc(p.say)}</span>`:''}</div></div><button class="iconbtn" data-show="${esc(p.id)}" title="Show">📱</button><button class="iconbtn" data-del="${esc(p.id)}" title="Delete">🗑️</button></div>`).join('')}</div>`;
@@ -1150,6 +1237,7 @@ function renderTranslate(){
     $('#trMic').onclick=()=>{ const m=$('#trMic'); m.textContent='🔴'; listen(trDir==='en'?'en-GB':'es-ES', alts=>{ m.textContent='🎤'; $('#trIn').value=alts[0]; doTranslate(); }, ()=>{ m.textContent='🎤'; }); };
     if(lastTr) showTr(lastTr);
   }
+  if(trSeg==='ph') bindPhoto();
 }
 async function doTranslate(){
   const text=$('#trIn').value.trim(); if(!text) return;
@@ -1172,9 +1260,83 @@ function showTr(r){
     ${r.tip?`<div class="tip">💡 ${esc(r.tip)}</div>`:''}</div>`;
   if(trDir==='en') say(es);
   $('#trShow').onclick=()=>showBig(es,en);
-  $('#trSave').onclick=()=>{ if(S.pb.some(p=>norm(p.es)===norm(es))) return toast('Already saved'); const id='pb-'+slug(es).slice(0,40)+'-'+Date.now().toString(36); S.pb.push({id,es,en,say:r.pronunciation||'',added:today()}); S.items[id]={b:0,r:0,w:0,due:addDays(today(),1)}; save(); $('#trSave').textContent='✅'; toast('Saved to My phrases. It\'ll come up in practice.'); };
+  $('#trSave').onclick=()=>{ if(addPhrase(es,en,r.pronunciation)){ $('#trSave').textContent='✅'; toast('Saved to My phrases. It\'ll come up in practice.'); } };
   $('#trSay').onclick=()=>{ const b=$('#trSay'); b.textContent='🔴'; listen('es-ES',alts=>{ b.textContent='🎤'; const sc=speechScore(alts,{es}); $('#trHeard').innerHTML=`I heard “${esc(alts[0])}”: ${sc>=.72?'<b style="color:var(--green)">sounds good! 👍</b>':'<b style="color:var(--sun)">nearly. Listen and try again.</b>'}`; },()=>{ b.textContent='🎤'; }); };
 }
+function addPhrase(es,en,say){ if(S.pb.some(p=>norm(p.es)===norm(es))){ toast('Already in My phrases'); return false; } const id='pb-'+slug(es).slice(0,40)+'-'+Date.now().toString(36); S.pb.push({id,es,en,say:say||'',added:today()}); S.items[id]={b:0,r:0,w:0,due:addDays(today(),1)}; save(); return true; }
+
+/* ---------- Photo: point and learn ---------- */
+let PH=null, phQuiz=false;
+function photoHTML(){
+  let h = geminiKey()? '' : keyMissingHTML();
+  h+=`<p class="muted" style="margin:0 0 12px">Take a photo of anything around you. Tap a label to hear the Spanish word, or tap anything else in the picture to ask "what's this?"</p>
+  <div class="row" style="gap:10px;margin-bottom:14px"><label class="btn" style="flex:1">📷 Take photo<input type="file" accept="image/*" capture="environment" id="phCam" class="hide"></label><label class="btn ghost" style="flex:1">🖼️ Gallery<input type="file" accept="image/*" id="phGal" class="hide"></label></div>
+  <div id="phArea"></div>`;
+  return h;
+}
+function bindPhoto(){
+  const go=e=>{ const f=e.target.files&&e.target.files[0]; if(f) loadPhoto(f); e.target.value=''; };
+  $('#phCam').onchange=go; $('#phGal').onchange=go;
+  if(PH) drawPhoto();
+}
+async function fileToJpeg(file,max=1280){
+  let src; try{ src=await createImageBitmap(file); }catch(e){ src=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); }); }
+  const w=src.width,hh=src.height,k=Math.min(1,max/Math.max(w,hh)); const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(hh*k);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height); const url=c.toDataURL('image/jpeg',0.85); return {url,b64:url.split(',')[1],w:c.width,h:c.height};
+}
+const PH_SYS='You help a British beginner learn Spanish (as spoken in Spain and Tenerife) from his photos. Use the most common everyday Spanish word. Reply ONLY with JSON.';
+async function loadPhoto(file){
+  try{ const img=await fileToJpeg(file); PH={...img,objs:[],sel:-1,scene:'',sceneEn:'',busy:'Finding things in your photo…'}; phQuiz=false; drawPhoto(); }catch(e){ toast('Couldn\'t open that picture'); return; }
+  try{
+    const r=await gemini(PH_SYS,[{role:'user',parts:[{inlineData:{mimeType:'image/jpeg',data:PH.b64}},{text:`Find up to 14 distinct, clearly visible things in this photo that make useful everyday Spanish words (objects, food, furniture, clothes, animals, parts of a room or street). Skip tiny or unclear things and don't list the same kind of thing twice.
+For each give: "es" = the Spanish noun with its article (el/la, or los/las only if there are several), "en" = the English, "say" = an easy English sound guide with the stressed syllable in CAPITALS (Canary-style s for c/z), "box_2d" = [ymin, xmin, ymax, xmax] as whole numbers from 0 to 1000 relative to the image.
+Also "scene" = one short, simple Spanish sentence describing the photo, and "scene_en" = its English.
+JSON: {"objects":[{"es":"","en":"","say":"","box_2d":[0,0,0,0]}],"scene":"","scene_en":""}`}]}],{temp:0.2});
+    PH.objs=(r.objects||[]).filter(o=>o&&o.es&&Array.isArray(o.box_2d)&&o.box_2d.length===4).slice(0,16);
+    PH.scene=r.scene||''; PH.sceneEn=r.scene_en||''; PH.busy='';
+    if(!PH.objs.length) PH.busy='';
+  }catch(e){ PH.busy=''; PH.err=e.message==='NOKEY'?'Add your Gemini key in Settings first.':e.message; }
+  if(curTab==='translate'&&trSeg==='ph') drawPhoto();
+}
+async function askPoint(x,y){
+  if(!PH||PH.busy) return;
+  PH.busy='Looking…'; PH.pt=[x,y]; drawPhoto();
+  try{
+    const r=await gemini(PH_SYS,[{role:'user',parts:[{inlineData:{mimeType:'image/jpeg',data:PH.b64}},{text:`What is the thing at the point x=${Math.round(x)}, y=${Math.round(y)} in this photo (0 to 1000 scale, x from the left, y from the top)? Give the most useful everyday Spanish word for it.
+JSON: {"es":"Spanish noun with article","en":"English","say":"easy sound guide, stressed syllable in CAPITALS","box_2d":[ymin,xmin,ymax,xmax]}`}]}],{temp:0.2});
+    if(r&&r.es){ const box=Array.isArray(r.box_2d)&&r.box_2d.length===4?r.box_2d:[y-40,x-40,y+40,x+40]; PH.objs.push({es:r.es,en:r.en||'',say:r.say||'',box_2d:box,pt:[x,y]}); PH.sel=PH.objs.length-1; say(r.es); }
+  }catch(e){ toast(e.message==='NOKEY'?'Add your Gemini key in Settings first.':e.message); }
+  PH.busy=''; PH.pt=null; if(curTab==='translate'&&trSeg==='ph') drawPhoto();
+}
+function drawPhoto(){
+  const area=$('#phArea'); if(!area||!PH) return;
+  const center=o=>o.pt? {x:o.pt[0]/10,y:o.pt[1]/10} : {x:(o.box_2d[1]+o.box_2d[3])/20, y:(o.box_2d[0]+o.box_2d[2])/20};
+  const sel=PH.objs[PH.sel];
+  let h=`<div class="photo" id="phPic"><img src="${PH.url}" alt="Your photo">`;
+  if(sel){ const b=sel.box_2d; h+=`<div class="hbox" style="top:${b[0]/10}%;left:${b[1]/10}%;height:${(b[2]-b[0])/10}%;width:${(b[3]-b[1])/10}%"></div>`; }
+  PH.objs.forEach((o,i)=>{ const c=center(o); c.x=Math.min(88,Math.max(12,c.x)); c.y=Math.min(94,Math.max(6,c.y)); h+=`<button class="tag ${i===PH.sel?'sel':''} ${phQuiz&&!o.seen?'q':''}" data-i="${i}" style="left:${c.x}%;top:${c.y}%">${phQuiz&&!o.seen?'?':esc(o.es)}</button>`; });
+  if(PH.pt) h+=`<div class="ping" style="left:${PH.pt[0]/10}%;top:${PH.pt[1]/10}%"></div>`;
+  if(PH.busy) h+=`<div class="busy">${pico('think','cardpico')}<span>${esc(PH.busy)}</span></div>`;
+  h+=`</div>`;
+  if(PH.err) h+=`<div class="card" style="color:var(--bad);margin-top:12px">${esc(PH.err)}</div>`;
+  if(!PH.busy && PH.objs.length) h+=`<div class="row" style="margin:12px 0;flex-wrap:wrap;gap:8px"><button class="chip" id="phQuiz">${phQuiz?'👀 Show all words':'🎯 Quiz me (hide words)'}</button><button class="chip" id="phSaveAll">⭐ Save all</button><span class="muted small">${PH.objs.length} things found</span></div>`;
+  if(sel) h+=`<div class="card trres"><div class="es">${esc(sel.es)}</div>${sel.say?`<div class="say" style="margin-top:4px">${esc(sel.say)}</div>`:''}<div class="muted" style="margin-top:6px">${esc(cap(sel.en))}</div>
+    <div class="row" style="margin-top:12px;flex-wrap:wrap">${speakBtns(sel.es,false)}<button class="iconbtn" id="phShow" title="Show to someone">📱</button><button class="iconbtn" id="phSave" title="Save">${S.pb.some(p=>norm(p.es)===norm(sel.es))?'✅':'⭐'}</button><button class="iconbtn" id="phSay" title="Practise saying it" ${SR?'':'disabled'}>🎤</button></div><div id="phHeard" class="muted small" style="margin-top:8px"></div></div>`;
+  if(PH.scene && !PH.busy) h+=`<div class="card"><div class="muted small">In the photo</div><div class="row" style="margin-top:6px"><button class="speak sm" data-say="${esc(PH.scene)}">🔊</button><div><b>${esc(PH.scene)}</b><div class="muted small">${esc(PH.sceneEn)}</div></div></div></div>`;
+  if(!PH.busy && !PH.objs.length && !PH.err) h+=`<div class="card muted" style="margin-top:12px">I couldn't pick out anything clearly. Tap on something in the photo to ask what it is, or try a closer, brighter shot.</div>`;
+  area.innerHTML=h;
+  const pic=$('#phPic');
+  pic.onclick=e=>{ const tg=e.target.closest('.tag'); if(tg){ const i=+tg.dataset.i; PH.sel=i; PH.objs[i].seen=true; say(PH.objs[i].es); drawPhoto(); return; }
+    const r=pic.getBoundingClientRect(); askPoint((e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000); };
+  const q=$('#phQuiz'); if(q) q.onclick=()=>{ phQuiz=!phQuiz; PH.objs.forEach(o=>o.seen=false); PH.sel=-1; drawPhoto(); };
+  const sa=$('#phSaveAll'); if(sa) sa.onclick=()=>{ let n=0; PH.objs.forEach(o=>{ if(!S.pb.some(p=>norm(p.es)===norm(o.es))){ const id='pb-'+slug(o.es).slice(0,40)+'-'+Date.now().toString(36)+n; S.pb.push({id,es:o.es,en:o.en,say:o.say||'',added:today()}); S.items[id]={b:0,r:0,w:0,due:addDays(today(),1)}; n++; } }); save(); toast(n?`Saved ${n} word${n>1?'s':''} to My phrases`:'All already saved'); };
+  if(sel){
+    $('#phShow').onclick=()=>showBig(sel.es,sel.en);
+    $('#phSave').onclick=()=>{ if(addPhrase(sel.es,sel.en,sel.say)){ $('#phSave').textContent='✅'; toast('Saved. It\'ll come up in practice.'); } };
+    $('#phSay').onclick=()=>{ const b=$('#phSay'); b.textContent='🔴'; listen('es-ES',alts=>{ b.textContent='🎤'; const sc=speechScore(alts,{es:sel.es}); $('#phHeard').innerHTML=`I heard “${esc(alts[0])}”: ${sc>=.72?'<b style="color:var(--green)">sounds good! 👍</b>':'<b style="color:var(--sun)">nearly. Listen and try again.</b>'}`; },()=>{ b.textContent='🎤'; }); };
+  }
+}
+
 function showBig(es,en){ const d=el('div',{class:'showbig'},`<div class="t">${esc(es)}</div><div style="margin-top:20px;font-size:20px;color:#555">${esc(en)}</div><div style="margin-top:40px;color:#888">Tap anywhere to close</div>`); d.onclick=()=>d.remove(); document.body.appendChild(d); say(es); }
 
 /* =================== chat tab =================== */
@@ -1284,7 +1446,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.5 · units 1–4 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.6 · units 1–5 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
