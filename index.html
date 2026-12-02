@@ -138,6 +138,9 @@ nav.bottom button.on span{filter:none}
 .signwrap{display:flex;justify-content:center;margin:6px 0 18px}
 .signwrap svg{max-width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .menu{background:#1d2a22;border:8px solid #6b4a2b;border-radius:10px;padding:14px 16px;font-family:'Barlow Condensed';color:#f1efe6;margin-bottom:16px}
+.receipt{background:#fbfaf6;color:#222;font-family:ui-monospace,Menlo,monospace;font-size:15px;padding:14px 16px;margin:0 auto 16px;max-width:300px;border-radius:2px;box-shadow:0 8px 20px rgba(0,0,0,.4);-webkit-mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100%}
+.receipt .rt{text-align:center;font-weight:800;font-size:17px}.receipt .rs{text-align:center;font-size:13px;color:#555}
+.receipt .rl{border-top:1px dashed #999;margin:8px 0}.receipt .rr{display:flex;justify-content:space-between;gap:10px;padding:1px 0}.receipt .rr.b{font-weight:800;font-size:17px}
 .board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
 .board .bt{color:#fff;font-size:18px;margin-bottom:6px}
 .board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
@@ -500,12 +503,67 @@ const COURSE = [
     ['¿Me trae la cuenta, por favor?','Can you bring me the bill, please?','',{s:1,alt:['me trae la cuenta por favor'],enAlt:['Could you bring me the bill, please?','Can I have the bill, please?']}],
     ['El pescado a la plancha, por favor','The grilled fish, please','',{s:1}]
   ], setmenu:true}
+  ]},
+{ id:'u6', title:'Shops & markets', sub:'Shopping, sizes, colours & the fruit market', em:'🛍️', col:'#ff8a3d',
+  lessons:[
+  { id:'u6l1', title:'In the shop', items:[
+    ['la tienda','the shop','la TYEN-da',{em:'🏪',enAlt:['the store']}],
+    ['el supermercado','the supermarket','el soo-per-mer-KA-do',{em:'🛒'}],
+    ['¿tiene…?','do you have…?','TYEH-neh',{alt:['tiene'],enAlt:['have you got…?'],tip:'Polite way to ask a shop assistant if they sell something.'}],
+    ['busco…','I\'m looking for…','BOOS-ko',{alt:['busco'],enAlt:['I am looking for…']}],
+    ['solo estoy mirando','I\'m just looking','SO-lo es-TOY mee-RAN-do',{enAlt:['I am just looking','just looking']}],
+    ['una bolsa','a bag','OO-na BOL-sa',{tip:'Bags usually cost a few cents. You\'ll be asked: ¿quiere bolsa?'}],
+    ['el protector solar','sun cream','el pro-tek-TOR so-LAR',{em:'🧴',enAlt:['the sun cream','sunscreen']}],
+    ['¿Tiene protector solar?','Do you have sun cream?','',{s:1,alt:['tiene protector solar'],enAlt:['Have you got sun cream?','Do you have sunscreen?']}],
+    ['Solo estoy mirando, gracias','I\'m just looking, thank you','',{s:1,enAlt:['I am just looking, thank you','Just looking, thanks']}],
+    ['Busco el supermercado','I\'m looking for the supermarket','',{s:1,enAlt:['I am looking for the supermarket']}]
+  ], signs:[['PAGUE AQUÍ','Pay here','info'],['CERRADO POR VACACIONES','Closed for holidays','closed'],['2x1','Two for one','sale']]},
+  { id:'u6l2', title:'Sizes & colours', items:[
+    ['la camiseta','the T-shirt','la ka-mee-SEH-ta',{em:'👕',enAlt:['the t-shirt','the tshirt']}],
+    ['la talla','the size','la TA-ya',{tip:'Talla is for clothes. For shoes it\'s el número.'}],
+    ['más grande','bigger','mas GRAN-deh',{enAlt:['larger']}],
+    ['más pequeña','smaller','mas peh-KEN-ya',{alt:['mas pequena','más pequeño','mas pequeno'],tip:'Pequeña for la camiseta; pequeño for a "el" word like el sombrero.'}],
+    ['rojo','red','RO-ho',{col:'#d6332a'}],
+    ['azul','blue','a-SOOL',{col:'#2b6fd6'}],
+    ['blanco','white','BLAN-ko',{col:'#ffffff'}],
+    ['negro','black','NEH-gro',{col:'#141414'}],
+    ['verde','green','VER-deh',{col:'#2e9e5b'}],
+    ['amarillo','yellow','a-ma-REE-yo',{col:'#f5c518',tip:'Colours change ending with the word: el sombrero amarillo, la camiseta amarilla.'}],
+    ['¿Tiene una talla más grande?','Do you have a bigger size?','',{s:1,alt:['tiene una talla mas grande'],enAlt:['Have you got a bigger size?']}],
+    ['La camiseta azul, por favor','The blue T-shirt, please','',{s:1,enAlt:['The blue t-shirt, please']}],
+    ['¿Puedo probármela?','Can I try it on?','',{s:1,alt:['puedo probarmela','puedo probármelo','puedo probarmelo'],enAlt:['May I try it on?']}]
+  ], signs:[['PROBADORES','Fitting rooms','info'],['LIQUIDACIÓN','Clearance sale','sale']]},
+  { id:'u6l3', title:'At the market', items:[
+    ['el mercado','the market','el mer-KA-do'],
+    ['los plátanos','the bananas','los PLA-ta-nos',{em:'🍌',alt:['los platanos'],tip:'Canary bananas (plátanos de Canarias) are small, freckly and very sweet. Look for them everywhere.'}],
+    ['los tomates','the tomatoes','los to-MA-tes',{em:'🍅'}],
+    ['las naranjas','the oranges','las na-RAN-has',{em:'🍊'}],
+    ['los aguacates','the avocados','los a-gwa-KA-tes',{em:'🥑'}],
+    ['un kilo de','a kilo of','oon KEE-lo deh'],
+    ['medio kilo de','half a kilo of','MEH-dyo KEE-lo deh',{enAlt:['half a kilo']}],
+    ['¿me da…?','can you give me…?','meh DA',{alt:['me da'],enAlt:['could I have…?','can I have…?'],tip:'Market shorthand. ¿Me da un kilo de tomates?'}],
+    ['Un kilo de tomates, por favor','A kilo of tomatoes, please','',{s:1}],
+    ['Medio kilo de plátanos','Half a kilo of bananas','',{s:1,alt:['medio kilo de platanos']}],
+    ['¿Me da tres naranjas?','Can you give me three oranges?','',{s:1,alt:['me da tres naranjas'],enAlt:['Could I have three oranges?','Can I have three oranges?']}]
+  ]},
+  { id:'u6l4', title:'Paying & bargains', items:[
+    ['la cartera','the wallet','la kar-TEH-ra',{enAlt:['the purse']}],
+    ['los billetes','the notes','los bee-YEH-tes',{enAlt:['the banknotes','notes']}],
+    ['el cambio','the change','el KAM-byo'],
+    ['el recibo','the receipt','el reh-SEE-bo',{enAlt:['receipt'],tip:'In supermarkets it\'s often called el ticket.'}],
+    ['demasiado caro','too expensive','deh-ma-SYA-do KA-ro',{enAlt:['too dear']}],
+    ['una oferta','a special offer','OO-na o-FER-ta',{enAlt:['an offer','a deal']}],
+    ['un descuento','a discount','oon des-KWEN-to'],
+    ['¿puedo devolverlo?','can I return it?','PWEH-do deh-vol-VER-lo',{alt:['puedo devolverlo'],enAlt:['can I bring it back?']}],
+    ['Es demasiado caro','It\'s too expensive','',{s:1,enAlt:['It is too expensive']}],
+    ['¿Me da el recibo, por favor?','Can I have the receipt, please?','',{s:1,alt:['me da el recibo por favor'],enAlt:['Could I have the receipt, please?','Can you give me the receipt, please?']}],
+    ['Quédese con el cambio','Keep the change','',{s:1,alt:['quedese con el cambio']}]
+  ], signs:[['NO SE ADMITEN DEVOLUCIONES','No returns','ban']], receipt:true}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Shops & markets','Sizes, colours, bargains','🛍️'],
   ['Hotel & apartment','Checking in, problems, the pool','🏨'],
   ['Airport & travel','Check-in, gates, car hire','✈️'],
   ['Beach & weather','Sun, sea, sunbeds & forecasts','🏖️'],
@@ -522,6 +580,11 @@ const BOARD = { title:'Estación de guaguas · Salidas', rows:[
 const SETMENU = { title:'Restaurante El Puerto', price:'14,50 €', note:'Incluye pan, bebida y postre',
   courses:[['Primero',['Sopa de verduras','Ensalada mixta']],['Segundo',['Pescado a la plancha','Pollo asado','Conejo en salmorejo']],['Postre',['Flan','Helado']]] };
 
+/* Supermarket receipt used for reading exercises */
+const RECEIPT = { title:'SUPERMERCADO EL SOL', rows:[['Plátanos 1 kg','1,95'],['Tomates 0,5 kg','1,20'],['Agua sin gas 1,5 L','0,65'],['Protector solar','8,90'],['Bolsa','0,10']],
+  total:'12,80', paid:'Efectivo', given:'20,00', change:'7,20',
+  qs:[['How much was the sun cream?','8,90 €',['1,95 €','12,80 €','7,20 €']],['How much change was given?','7,20 €',['12,80 €','20,00 €','8,90 €']],['How was it paid?','In cash',['By card','By phone','Not paid yet']],['How much did the bag cost?','10 cents',['1,10 €','Free','65 cents']],['What does "Plátanos 1 kg" mean?','A kilo of bananas',['One banana','Half a kilo of bananas','A kilo of tomatoes']]] };
+
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
   ['Café solo','1,20 €','A black coffee'],['Café con leche','1,50 €','A white coffee'],['Barraquito','2,50 €','Tenerife\'s layered coffee'],
@@ -536,7 +599,8 @@ const PICS={'buenos días':'buenos-dias','buenas tardes':'buenas-tardes','buenas
  'una tapa':'tapa','un bocadillo':'bocadillo','papas arrugadas':'papas-arrugadas','queso':'queso','jamón':'jamon','aceitunas':'aceitunas','pan':'pan',
  'la cuenta, por favor':'la-cuenta',
  'la guagua':'guagua','la parada':'parada','un billete':'billete','un taxi':'taxi','el aeropuerto':'aeropuerto','el coche':'coche','la gasolinera':'gasolinera','la playa':'playa','el hotel':'hotel',
- 'una mesa':'mesa','la carta':'carta','el pescado':'pescado','el pollo':'pollo','la ensalada':'ensalada','la sopa':'sopa','las patatas fritas':'patatas-fritas','el helado':'helado','el flan':'flan'};
+ 'una mesa':'mesa','la carta':'carta','el pescado':'pescado','el pollo':'pollo','la ensalada':'ensalada','la sopa':'sopa','las patatas fritas':'patatas-fritas','el helado':'helado','el flan':'flan',
+ 'una bolsa':'bolsa-compra','la cartera':'cartera','los billetes':'billetes'};
 /* One Tenerife scene per unit (art library spanish/scenes) */
 const UNIT_SCENES=['u01-hola-plaza','u02-market-stall','u03-seafront-cafe','u04-guagua-coast-road','u05-canarian-restaurant','u06-indoor-market','u07-hotel-pool','u08-airport','u09-black-sand-beach','u10-small-talk-plaza','u11-pharmacy','u12-teide-village'];
 
@@ -707,6 +771,7 @@ function typesFor(it, harder){
   if(it.img||it.em) t.push('pic');
   if(it.num!=null && canListen()) t.push('num_listen');
   if(it.dir) t.push('dir','dir');
+  if(it.col) t.push('colour','colour');
   if(tokens(it.es).length>=2) t.push('tiles');
   return t;
 }
@@ -731,6 +796,7 @@ function genLesson(l){
   if(l.menu) menuQs(2).forEach(q=>rest.push(q));
   if(l.board) boardQs(2).forEach(q=>rest.push(q));
   if(l.setmenu) setMenuQs(2).forEach(q=>rest.push(q));
+  if(l.receipt) receiptQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -750,8 +816,10 @@ function genTest(u){
   if(u.lessons.some(l=>l.menu)) q.push(menuQs(1)[0]);
   if(u.lessons.some(l=>l.board)) q.push(boardQs(1)[0]);
   if(u.lessons.some(l=>l.setmenu)) q.push(setMenuQs(1)[0]);
+  if(u.lessons.some(l=>l.receipt)) q.push(receiptQs(1)[0]);
   return shuffle(q);
 }
+function receiptQs(n){ return shuffle(RECEIPT.qs).slice(0,n).map(([q,a,d])=>({type:'receipt',q,a,opts:shuffle([a,...d])})); }
 function setMenuQs(n){
   const C=Object.fromEntries(SETMENU.courses); const all=SETMENU.courses.flatMap(c=>c[1]); const qs=[];
   qs.push({type:'setmenu',q:'How much is the menú del día?',a:SETMENU.price,opts:shuffle([SETMENU.price,'12,00 €','16,50 €','9,90 €'])});
@@ -988,6 +1056,24 @@ const RENDER={
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  receipt(ex,a){
+    const R=RECEIPT;
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="receipt"><div class="rt">${esc(R.title)}</div><div class="rs">Santa Cruz de Tenerife · 02/08</div><div class="rl"></div>
+      ${R.rows.map(r=>`<div class="rr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}<div class="rl"></div>
+      <div class="rr b"><span>TOTAL €</span><span>${esc(R.total)}</span></div><div class="rr"><span>${esc(R.paid)}</span><span>${esc(R.given)}</span></div><div class="rr"><span>Cambio</span><span>${esc(R.change)}</span></div>
+      <div class="rl"></div><div class="rs">¡Gracias por su visita!</div></div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>16)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Efectivo = cash, Tarjeta = card, Cambio = change.'));
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  colour(ex,a){
+    const it=ex.item;
+    a.innerHTML=`<div class="prompt">Which colour is “${esc(it.es)}”?</div><div class="row" style="margin-bottom:14px">${canListen()?`<button class="speak sm" data-say="${esc(it.es)}">🔊</button>`:''}</div>`;
+    if(canListen()) say(it.es);
+    const others=shuffle(Object.values(ITEMS).filter(c=>c.col&&c.col!==it.col)).slice(0,3);
+    const sel=optionGrid(a,shuffle([it,...others]).map(o=>({label:o.col,it:o})),null,{cls:'g2',render:o=>`<div style="height:84px;border-radius:12px;background:${o.label};border:2px solid rgba(255,255,255,.25)"></div>`});
+    getAnswer=()=>{ const x=sel(); return {ok:x.it===it, correct:`${it.es} = ${it.en}`}; };
   },
   setmenu(ex,a){
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(SETMENU.title)}</h3><div style="text-align:center;font-size:22px;color:#ffe9a8">Menú del día · ${esc(SETMENU.price)}</div>
@@ -1451,7 +1537,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.6 · units 1–5 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.7 · units 1–6 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
