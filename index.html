@@ -716,7 +716,10 @@ const PICS={'buenos días':'buenos-dias','buenas tardes':'buenas-tardes','buenas
  'una mesa':'mesa','la carta':'carta','el pescado':'pescado','el pollo':'pollo','la ensalada':'ensalada','la sopa':'sopa','las patatas fritas':'patatas-fritas','el helado':'helado','el flan':'flan',
  'una bolsa':'bolsa-compra','la cartera':'cartera','los billetes':'billetes',
  'la tienda':'tienda','el supermercado':'supermercado','la camiseta':'camiseta','los plátanos':'platanos','los tomates':'tomates','las naranjas':'naranjas','los aguacates':'aguacates','el protector solar':'protector-solar','el recibo':'recibo',
- 'la llave':'llave','la cama':'cama','la ducha':'ducha','la toalla':'toalla','el aire acondicionado':'aire-acondicionado','la piscina':'piscina','la tumbona':'tumbona','la maleta':'maleta','el pasaporte':'pasaporte'};
+ 'la llave':'llave','la cama':'cama','la ducha':'ducha','la toalla':'toalla','el aire acondicionado':'aire-acondicionado','la piscina':'piscina','la tumbona':'tumbona','la maleta':'maleta','el pasaporte':'pasaporte',
+ 'la tarjeta de embarque':'tarjeta-embarque','el equipaje de mano':'equipaje-mano','el asiento':'asiento','la puerta':'puerta-embarque','el control de seguridad':'control-seguridad','el carné de conducir':'carne-conducir','el móvil':'movil','la recogida de equipajes':'recogida-equipajes','la tarjeta de crédito':'tarjeta-credito'};
+/* Pictures too alike to appear together in one picture question */
+const LOOKALIKE=[['equipaje-mano','maleta'],['puerta-embarque','aeropuerto'],['tarjeta-credito','pagar-con-tarjeta'],['recibo','la-cuenta']];
 /* One Tenerife scene per unit (art library spanish/scenes) */
 const UNIT_SCENES=['u01-hola-plaza','u02-market-stall','u03-seafront-cafe','u04-guagua-coast-road','u05-canarian-restaurant','u06-indoor-market','u07-hotel-pool','u08-airport','u09-black-sand-beach','u10-small-talk-plaza','u11-pharmacy','u12-teide-village'];
 
@@ -1140,7 +1143,7 @@ const RENDER={
     const it=ex.item;
     a.innerHTML=`<div class="prompt">Which one is “${esc(it.es)}”?</div><div class="row" style="margin-bottom:16px">${canListen()?`<button class="speak sm" data-say="${esc(it.es)}">🔊</button>`:''}</div>`;
     if(canListen()) say(it.es);
-    const f=it.img?'img':'em'; const opts=shuffle([it,...distract(it,f,3,c=>!!c[f])]).map(o=>({label:o[f],pic:true,it:o}));
+    const f=it.img?'img':'em'; const alike=new Set(LOOKALIKE.filter(p=>p.includes(it.img)).flat()); const opts=shuffle([it,...distract(it,f,3,c=>!!c[f]&&!(c!==it&&c.img&&alike.has(c.img)))]).map(o=>({label:o[f],pic:true,it:o}));
     const sel=optionGrid(a,opts,null,{cls:'g2',render:o=>f==='img'?`<img src="img/p/${o.label}.webp" alt="">`:esc(o.label)});
     getAnswer=()=>{ const s=sel(); return {ok:s.it===it, correct:it.es+(it.em&&!it.img?' '+it.em:''), correctEn:it.en}; };
   },
