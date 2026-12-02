@@ -153,6 +153,9 @@ nav.bottom button.on span{filter:none}
 .phone .ph{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #23313a;margin-bottom:10px}
 .phone .av{width:30px;height:30px;border-radius:50%;background:#ff6fae;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .phone .pm{background:#202c33;color:#e9edef;border-radius:4px 12px 12px 12px;padding:8px 11px;margin:6px 0;max-width:88%;font-size:16px}
+.medbox{background:#fff;color:#1d2b22;border-radius:12px;overflow:hidden;margin:0 auto 16px;max-width:340px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.medbox .mb1{display:flex;gap:12px;align-items:center;background:#18b34a;color:#fff;padding:12px 14px}.medbox .mx{font-size:30px;line-height:1}
+.medbox .mb2{padding:12px 14px;font-size:15px;line-height:1.5}
 .board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
 .board .bt{color:#fff;font-size:18px;margin-bottom:6px}
 .board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
@@ -780,12 +783,64 @@ const COURSE = [
     ['Es mi primera vez en Tenerife','It\'s my first time in Tenerife','',{s:1,enAlt:['It is my first time in Tenerife']}],
     ['¿Quedamos esta noche?','Shall we meet up tonight?','',{s:1,alt:['quedamos esta noche'],enAlt:['Shall we meet tonight?']}]
   ], chatmsg:true}
+  ]},
+{ id:'u11', title:'Help & health', sub:'Pharmacy, feeling ill, the doctor & emergencies', em:'💊', col:'#3ecf7a',
+  lessons:[
+  { id:'u11l1', title:'At the pharmacy', items:[
+    ['la farmacia','the pharmacy','la far-MA-sya',{enAlt:['the chemist','pharmacy']}],
+    ['la farmacia de guardia','the duty pharmacy','la far-MA-sya deh GWAR-dya',{enAlt:['the late-night pharmacy','on-duty pharmacy'],tip:'At night and on Sundays one pharmacy in each area stays open. Every pharmacy door shows which one is de guardia.'}],
+    ['me duele…','my … hurts','meh DWEH-leh',{alt:['me duele'],enAlt:['it hurts','I have a pain in…']}],
+    ['la cabeza','the head','la ka-BEH-sa',{enAlt:['head']}],
+    ['el estómago','the stomach','el es-TO-ma-go',{alt:['el estomago'],enAlt:['stomach','tummy']}],
+    ['la garganta','the throat','la gar-GAN-ta',{enAlt:['throat']}],
+    ['algo para…','something for…','AL-go PA-ra',{alt:['algo para']}],
+    ['las pastillas','tablets','las pas-TEE-yas',{enAlt:['the tablets','pills','the pills']}],
+    ['Me duele la cabeza','I have a headache','',{s:1,enAlt:['My head hurts']}],
+    ['¿Tiene algo para el dolor de garganta?','Do you have something for a sore throat?','',{s:1,alt:['tiene algo para el dolor de garganta'],enAlt:['Have you got something for a sore throat?']}],
+    ['¿Dónde hay una farmacia de guardia?','Where is there a duty pharmacy?','',{s:1,alt:['donde hay una farmacia de guardia'],enAlt:['Where is the duty pharmacy?','Where\'s an open pharmacy?']}]
+  ], signs:[['FARMACIA','Pharmacy','pharmacy'],['FARMACIA DE GUARDIA','Duty pharmacy (open late)','pharmacy']], medbox:true},
+  { id:'u11l2', title:'Feeling ill', items:[
+    ['estoy enfermo','I\'m ill','es-TOY en-FER-mo',{enAlt:['I am ill','I\'m sick','I am sick'],tip:'A woman says enferma.'}],
+    ['tengo fiebre','I have a temperature','TEN-go FYEH-breh',{enAlt:['I have a fever','I\'ve got a temperature']}],
+    ['tengo tos','I have a cough','TEN-go TOS',{enAlt:['I\'ve got a cough']}],
+    ['estoy mareado','I feel dizzy','es-TOY ma-reh-A-do',{enAlt:['I\'m dizzy','I feel sick','I am dizzy']}],
+    ['me he quemado con el sol','I\'ve got sunburnt','meh eh keh-MA-do kon el SOL',{enAlt:['I got sunburnt','I have sunburn','I\'m sunburnt']}],
+    ['una picadura','a sting','OO-na pee-ka-DOO-ra',{enAlt:['a bite','an insect bite']}],
+    ['una tirita','a plaster','OO-na tee-REE-ta',{enAlt:['a band-aid','a bandage']}],
+    ['Mi hijo tiene fiebre','My son has a temperature','',{s:1,enAlt:['My son has a fever']}],
+    ['Necesito una tirita','I need a plaster','',{s:1,enAlt:['I need a band-aid']}],
+    ['Me he quemado con el sol','I\'ve got sunburnt','',{s:1,enAlt:['I got sunburnt','I have sunburn']}]
+  ]},
+  { id:'u11l3', title:'The doctor', items:[
+    ['el médico','the doctor','el MEH-dee-ko',{alt:['el medico'],enAlt:['doctor']}],
+    ['el hospital','the hospital','el os-pee-TAL',{tip:'The h is silent: os-pee-TAL.'}],
+    ['el centro de salud','the health centre','el SEN-tro deh sa-LOOD',{enAlt:['the health center','the clinic']}],
+    ['una cita','an appointment','OO-na SEE-ta'],
+    ['la receta','the prescription','la reh-SEH-ta',{enAlt:['prescription'],tip:'Also means recipe!'}],
+    ['el seguro de viaje','travel insurance','el seh-GOO-ro deh VYA-heh',{enAlt:['the travel insurance']}],
+    ['la tarjeta sanitaria','health card','la tar-HEH-ta sa-nee-TA-rya',{enAlt:['the health card','the medical card'],tip:'Take your UK GHIC card. It covers state healthcare in Spain.'}],
+    ['Necesito un médico','I need a doctor','',{s:1,alt:['necesito un medico']}],
+    ['Tengo seguro de viaje','I have travel insurance','',{s:1,enAlt:['I\'ve got travel insurance']}],
+    ['¿Necesito una receta?','Do I need a prescription?','',{s:1,alt:['necesito una receta']}]
+  ], signs:[['URGENCIAS','A&E (emergency department)','closed'],['CENTRO DE SALUD','Health centre','info']]},
+  { id:'u11l4', title:'Emergencies', items:[
+    ['¡socorro!','help!','so-KO-ro',{alt:['socorro'],tip:'Shout this in real danger. ¡Ayuda! also works.'}],
+    ['¡ayuda!','help!','a-YOO-da',{alt:['ayuda']}],
+    ['una ambulancia','an ambulance','OO-na am-boo-LAN-sya'],
+    ['la policía','the police','la po-lee-SEE-a',{alt:['la policia'],enAlt:['police']}],
+    ['una emergencia','an emergency','OO-na eh-mer-HEN-sya'],
+    ['me han robado','I\'ve been robbed','meh an ro-BA-do',{enAlt:['I have been robbed','someone has stolen']}],
+    ['¡cuidado!','careful!','kwee-DA-do',{alt:['cuidado'],enAlt:['look out!','be careful!','watch out!']}],
+    ['el uno uno dos','112 (emergency number)','el OO-no OO-no DOS',{enAlt:['112','one one two','the emergency number'],tip:'112 is the emergency number for police, ambulance and fire across Spain and the Canaries. It\'s free and they have English speakers.'}],
+    ['¡Llame a una ambulancia!','Call an ambulance!','',{s:1,alt:['llame a una ambulancia']}],
+    ['Me han robado el móvil','My mobile has been stolen','',{s:1,alt:['me han robado el movil'],enAlt:['Someone has stolen my mobile','I\'ve had my phone stolen']}],
+    ['Es una emergencia','It\'s an emergency','',{s:1,enAlt:['It is an emergency']}]
+  ], signs:[['112 EMERGENCIAS','112 Emergencies','closed'],['POLICÍA','Police','info']]}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Help & health','Pharmacy, doctor, emergencies','💊'],
   ['Real Tenerife','Canarian words, fiestas & Teide','🌋']
 ];
 
@@ -817,6 +872,11 @@ const FORECAST = { title:'El tiempo en Tenerife Sur', days:[['Lunes','☀️','S
 /* A message from a new friend, used for reading exercises */
 const CHATMSG = { from:'Carmen', msgs:['¡Hola James! 😊','¿Quedamos mañana a las ocho en la plaza?','Hay música en vivo 🎶','Trae a tu familia. ¡Hasta mañana!'],
   qs:[['When does Carmen want to meet?','Tomorrow at eight',['Tonight at eight','Tomorrow at two','Today at noon']],['Where does she want to meet?','In the square',['At the beach','At the hotel','At the bus station']],['What is happening there?','Live music',['A football match','A market','A wedding']],['Who should James bring?','His family',['Some food','His passport','Nobody']]] };
+
+/* Medicine box label used for reading exercises (throat lozenges) */
+const MEDBOX = { name:'Pastillas para la garganta', sub:'Sabor miel y limón · 24 pastillas',
+  lines:['Chupar 1 pastilla cada 3 horas.','Máximo 8 pastillas al día.','No dar a niños menores de 6 años.','Mantener fuera del alcance de los niños.'],
+  qs:[['How often can you take one?','Every 3 hours',['Every 8 hours','Once a day','Every hour']],['What is the most you can have in a day?','8',['3','6','24']],['Who should NOT have them?','Children under 6',['Adults','People over 60','Nobody']],['What do you do with the tablet?','Suck it',['Swallow it whole','Dissolve it in water','Chew it with food']],['What flavour are they?','Honey and lemon',['Orange','Mint','Strawberry']]] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -1042,6 +1102,7 @@ function genLesson(l){
   if(l.flights) flightQs(2).forEach(q=>rest.push(q));
   if(l.forecast) forecastQs(2).forEach(q=>rest.push(q));
   if(l.chatmsg) chatMsgQs(2).forEach(q=>rest.push(q));
+  if(l.medbox) medQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -1066,8 +1127,10 @@ function genTest(u){
   if(u.lessons.some(l=>l.flights)) q.push(flightQs(1)[0]);
   if(u.lessons.some(l=>l.forecast)) q.push(forecastQs(1)[0]);
   if(u.lessons.some(l=>l.chatmsg)) q.push(chatMsgQs(1)[0]);
+  if(u.lessons.some(l=>l.medbox)) q.push(medQs(1)[0]);
   return shuffle(q);
 }
+function medQs(n){ return shuffle(MEDBOX.qs).slice(0,n).map(([q,a,d])=>({type:'medbox',q,a,opts:shuffle([a,...d])})); }
 function chatMsgQs(n){ return shuffle(CHATMSG.qs).slice(0,n).map(([q,a,d])=>({type:'chatmsg',q,a,opts:shuffle([a,...d])})); }
 function forecastQs(n){ return shuffle(FORECAST.qs).slice(0,n).map(([q,a,d])=>({type:'forecast',q,a,opts:shuffle([a,...d])})); }
 function flightQs(n){ return shuffle(FLIGHTS.qs).slice(0,n).map(([q,a,d])=>({type:'flights',q,a,opts:shuffle([a,...d])})); }
@@ -1116,6 +1179,7 @@ function signSVG(s){
     case 'door': body=`<rect width="${W}" height="${Hh}" rx="12" fill="#c9ced6"/><rect x="10" y="10" width="${W-20}" height="${Hh-20}" rx="8" fill="#dfe3e9" stroke="#9aa1ab" stroke-width="2"/><circle cx="22" cy="22" r="4" fill="#8a919b"/><circle cx="${W-22}" cy="22" r="4" fill="#8a919b"/><circle cx="22" cy="${Hh-22}" r="4" fill="#8a919b"/><circle cx="${W-22}" cy="${Hh-22}" r="4" fill="#8a919b"/>`+txt('#222'); break;
     case 'board': body=`<rect width="${W}" height="${Hh}" rx="8" fill="#7a5230"/><rect x="10" y="10" width="${W-20}" height="${Hh-20}" rx="4" fill="#1f2a24"/>`+txt('#f3f0e4','Barlow',700); break;
     case 'hours': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff" stroke="#333" stroke-width="3"/><text x="${W/2}" y="${Hh-22}" text-anchor="middle" font-family="Barlow" font-size="18" fill="#555">9:00 – 14:00 · 17:00 – 20:00</text>`+txt('#222','Barlow Condensed',800,-14); break;
+    case 'pharmacy': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff"/><g transform="translate(52 ${Hh/2})"><rect x="-12" y="-34" width="24" height="68" rx="3" fill="#18b34a"/><rect x="-34" y="-12" width="68" height="24" rx="3" fill="#18b34a"/></g>`+`<g transform="translate(44,0)">${txt('#128a39')}</g>`; break;
     case 'road': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#1d4fa8"/><rect x="7" y="7" width="${W-14}" height="${Hh-14}" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M${W-46} 62 l22 13 l-22 13 z" fill="#fff"/>`+`<g transform="translate(-14,0)">${txt('#fff')}</g>`; break;
     case 'diversion': body=`<rect width="${W}" height="${Hh}" rx="8" fill="#ffcc00"/><rect x="7" y="7" width="${W-14}" height="${Hh-14}" rx="5" fill="none" stroke="#111" stroke-width="4"/><path d="M${W-50} 58 l24 17 l-24 17 z" fill="#111"/>`+`<g transform="translate(-16,0)">${txt('#111')}</g>`; break;
     case 'noentry': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff"/><circle cx="52" cy="${Hh/2}" r="34" fill="#d6332a"/><rect x="28" y="${Hh/2-7}" width="48" height="14" fill="#fff"/>`+`<g transform="translate(44,0)">${txt('#d6332a')}</g>`; break;
@@ -1308,6 +1372,13 @@ const RENDER={
   menu(ex,a){
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  medbox(ex,a){
+    const M=MEDBOX;
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="medbox"><div class="mb1"><span class="mx">✚</span><div><b>${esc(M.name)}</b><div class="small">${esc(M.sub)}</div></div></div><div class="mb2">${M.lines.map(l=>`<div>• ${esc(l)}</div>`).join('')}</div></div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>16)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Chupar = to suck, cada = every, máximo al día = most per day, menores de = under, fuera del alcance de = out of reach of.'));
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
   },
   chatmsg(ex,a){
@@ -1830,7 +1901,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v2.1 · units 1–10 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v2.2 · units 1–11 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
