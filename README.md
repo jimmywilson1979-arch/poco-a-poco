@@ -2,7 +2,7 @@
 
 Personal Duolingo-style Spanish course aimed at Tenerife (summer 2027). Single-file app (`index.html`), hosted on GitHub Pages.
 
-- Units 1–6 live (greetings, numbers & money, café & bar, getting around, restaurant, shops & markets). Units 7–12 planned.
+- Units 1–7 live (greetings, numbers & money, café & bar, getting around, restaurant, shops & markets, hotel). Units 8–12 planned.
 - Photo: take or pick a photo, Gemini labels the things in it in Spanish; tap a label to hear it, tap anywhere to ask "what's this?", quiz mode hides the words.
 - Exercises: new-word cards, multiple choice, listening, typing, word tiles, speaking (mic), matching, real signs, menu and price reading.
 - No streaks: weekly goal, spaced review and a catch-up after days off.
