@@ -66,12 +66,12 @@ nav.bottom button.on span{filter:none}
 .bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .4s}
 
 /* course path */
-.unit{border-radius:var(--r);padding:14px 16px;margin:22px 0 8px;color:#16120a;position:relative;overflow:hidden}
-.unit h2{font-size:26px}
-.unit .s{font-weight:600;opacity:.85;font-size:15px}
-.unit .em{position:absolute;right:12px;top:6px;font-size:52px;opacity:.9}
-.unit.locked{filter:grayscale(.9) brightness(.55)}
-.unit .tbtn{margin-top:10px;background:rgba(0,0,0,.22);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px}
+.unit{border-radius:var(--r);padding:16px 16px 14px 20px;margin:22px 0 8px;color:#fff;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center right;border-left:6px solid var(--uc)}
+.unit h2{font-size:30px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.unit .s{font-weight:600;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.unit .s.k{color:var(--uc);letter-spacing:.5px}
+.unit.locked{filter:grayscale(.75) brightness(.7)}
+.unit .tbtn{align-self:flex-start;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0 6px}
 .node{width:74px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;box-shadow:0 7px 0 rgba(0,0,0,.35);transition:transform .1s}
 .node:active{transform:translateY(4px)}
@@ -81,7 +81,9 @@ nav.bottom button.on span{filter:none}
 @keyframes pulse{50%{outline-color:rgba(255,255,255,.25)}}
 .nlabel{font-size:13px;color:var(--muted);font-weight:600;margin-top:-6px;text-align:center}
 .coming{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;margin:8px 0;color:var(--muted)}
-.coming .e{font-size:26px;filter:grayscale(.6)}
+.coming .e{width:84px;height:56px;border-radius:10px;flex:none;background-size:cover;background-position:center;filter:saturate(.7)}
+.opt.pic img{width:100%;height:120px;object-fit:contain;display:block}
+.introimg{width:170px;height:170px;object-fit:contain;display:block;margin:0 auto 6px}
 
 /* sheet */
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -398,6 +400,16 @@ const MENU = { title:'Bar Las Olas', rows:[
   ['Caña','2,00 €','A small beer'],['Copa de vino tinto','3,00 €','A glass of red wine'],['Bocadillo de jamón','4,50 €','A ham sandwich'],
   ['Papas arrugadas con mojo','5,00 €','Wrinkly potatoes with mojo sauce'],['Aceitunas','2,20 €','Olives'] ] };
 
+/* Pictures (from the art library, spanish/pictures) for items, keyed by the Spanish */
+const PICS={'buenos días':'buenos-dias','buenas tardes':'buenas-tardes','buenas noches':'buenas-noches',
+ 'euros':'monedas','en efectivo':'billetes','con tarjeta':'pagar-con-tarjeta','es la una':'la-una','son las dos':'las-dos',
+ 'un café':'cafe-solo','un café con leche':'cafe-con-leche','un barraquito':'barraquito','una cerveza':'cerveza','una caña':'cana',
+ 'agua con gas':'agua-con-gas','agua sin gas':'agua-sin-gas','un vino tinto':'vino-tinto','un zumo de naranja':'zumo-de-naranja',
+ 'una tapa':'tapa','un bocadillo':'bocadillo','papas arrugadas':'papas-arrugadas','queso':'queso','jamón':'jamon','aceitunas':'aceitunas','pan':'pan',
+ 'la cuenta, por favor':'la-cuenta'};
+/* One Tenerife scene per unit (art library spanish/scenes) */
+const UNIT_SCENES=['u01-hola-plaza','u02-market-stall','u03-seafront-cafe','u04-guagua-coast-road','u05-canarian-restaurant','u06-indoor-market','u07-hotel-pool','u08-airport','u09-black-sand-beach','u10-small-talk-plaza','u11-pharmacy','u12-teide-village'];
+
 </script>
 <script>
 'use strict';
@@ -442,6 +454,7 @@ COURSE.forEach((u,ui)=>{ u.index=ui; UNITS[u.id]=u;
     (l.signs||[]).forEach(s=>{ const o={t:s[0],en:s[1],st:s[2],lesson:l.id,unit:u.id}; SIGNS.push(o); });
   });
 });
+Object.values(ITEMS).forEach(it=>{ if(PICS[it.es]) it.img=PICS[it.es]; });
 function pbItems(){ return S.pb.map(p=>Object.assign({lesson:'pb',unit:'pb',pb:true},p)); }
 function getItem(id){ if(ITEMS[id]) return ITEMS[id]; const p=S.pb.find(x=>x.id===id); return p?Object.assign({lesson:'pb',unit:'pb',pb:true},p):null; }
 const isSent = it => it.s || (it.pb && tokens(it.es).length>=3);
@@ -561,7 +574,7 @@ function typesFor(it, harder){
   t.push('mc_en_es'); if(!S.set.noType) t.push('type'); if(!harder) t.push('mc_es_en');
   if(canListen()){ t.push('listen_pick'); if(harder && it.es.length<=22 && !S.set.noType) t.push('listen_type'); }
   if(canSpeak()) t.push('speak');
-  if(it.em) t.push('pic');
+  if(it.img||it.em) t.push('pic');
   if(it.num!=null && canListen()) t.push('num_listen');
   if(tokens(it.es).length>=2) t.push('tiles');
   return t;
@@ -732,7 +745,7 @@ const RENDER={
     const it=ex.item;
     a.innerHTML=`<div class="prompt">New ${isSent(it)?'phrase':'word'}</div>
       <div class="card" style="text-align:center;padding:24px 16px">
-        ${it.em?`<div style="font-size:64px">${it.em}</div>`:''}
+        ${it.img?`<img class="introimg" src="img/p/${it.img}.webp" alt="">`:it.em?`<div style="font-size:64px">${it.em}</div>`:''}
         <div class="big" style="font-size:42px">${esc(it.es)}</div>
         ${it.say?`<div class="say" style="margin:6px 0 4px">${esc(it.say)}</div>`:''}
         <div style="font-size:20px;margin-top:6px">${esc(cap(it.en))}</div>
@@ -782,9 +795,9 @@ const RENDER={
     const it=ex.item;
     a.innerHTML=`<div class="prompt">Which one is “${esc(it.es)}”?</div><div class="row" style="margin-bottom:16px">${canListen()?`<button class="speak sm" data-say="${esc(it.es)}">🔊</button>`:''}</div>`;
     if(canListen()) say(it.es);
-    const opts=shuffle([it,...distract(it,'em',3,c=>!!c.em)]).map(o=>({label:o.em,pic:true,it:o}));
-    const sel=optionGrid(a,opts,null,{cls:'g2'});
-    getAnswer=()=>{ const s=sel(); return {ok:s.it===it, correct:it.es+' '+it.em, correctEn:it.en}; };
+    const f=it.img?'img':'em'; const opts=shuffle([it,...distract(it,f,3,c=>!!c[f])]).map(o=>({label:o[f],pic:true,it:o}));
+    const sel=optionGrid(a,opts,null,{cls:'g2',render:o=>f==='img'?`<img src="img/p/${o.label}.webp" alt="">`:esc(o.label)});
+    getAnswer=()=>{ const s=sel(); return {ok:s.it===it, correct:it.es+(it.em&&!it.img?' '+it.em:''), correctEn:it.en}; };
   },
   num_listen(ex,a){
     const it=ex.item;
@@ -916,7 +929,7 @@ function renderLearn(){
   const nx=nextLesson();
   COURSE.forEach(u=>{
     const un=unitUnlocked(u), pas=S.passed[u.id];
-    h+=`<div class="unit ${un?'':'locked'}" style="background:${u.col}"><div class="s">UNIT ${u.index+1}</div><h2>${esc(u.title)}</h2><div class="s">${esc(u.sub)}</div><div class="em">${u.em}</div>
+    h+=`<div class="unit ${un?'':'locked'}" style="--uc:${u.col};background-image:linear-gradient(90deg,rgba(8,10,14,.88) 0%,rgba(8,10,14,.6) 45%,rgba(8,10,14,.05) 85%),url(img/scenes/${UNIT_SCENES[u.index]}.webp)"><div class="s k">UNIT ${u.index+1}</div><h2>${esc(u.title)}</h2><div class="s">${esc(u.sub)}</div>
       ${un && !pas && !unitLessonsDone(u)?`<button class="tbtn" data-test="${u.id}">Already know this? Test out ⏩</button>`:''}${pas?`<div class="s" style="margin-top:6px">✓ Passed</div>`:''}</div><div class="path">`;
     const offs=[0,-70,-100,-60,0,60];
     u.lessons.forEach((l,i)=>{
@@ -926,7 +939,7 @@ function renderLearn(){
     const tUn=un&&unitLessonsDone(u);
     h+=`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><button class="node ${tUn||pas?'':'locked'} ${pas?'done':''} ${nx&&nx.test===u?'next':''}" style="background:var(--gold)" data-test="${u.id}">🏆</button><div class="nlabel">Unit ${u.index+1} check</div></div></div>`;
   });
-  h+=`<h3 style="margin:26px 0 6px;font-size:22px">Coming next</h3>`+COMING.map((c,i)=>`<div class="coming"><div class="e">${c[2]}</div><div><b>Unit ${COURSE.length+i+1}: ${esc(c[0])}</b><div class="small">${esc(c[1])}</div></div></div>`).join('');
+  h+=`<h3 style="margin:26px 0 6px;font-size:22px">Coming next</h3>`+COMING.map((c,i)=>`<div class="coming"><div class="e" style="background-image:url(img/scenes/${UNIT_SCENES[COURSE.length+i]}.webp)"></div><div><b>Unit ${COURSE.length+i+1}: ${esc(c[0])}</b><div class="small">${esc(c[1])}</div></div></div>`).join('');
   h+=`<p class="muted small" style="text-align:center;margin:20px 0">Poco a poco se va lejos: little by little you go a long way.</p>`;
   const t=$('#tab-learn'); t.innerHTML=h;
   t.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>openLessonSheet(LESSONS[b.dataset.lesson]));
@@ -1179,7 +1192,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.3 · units 1–3 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.4 · units 1–3 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
