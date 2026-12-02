@@ -144,6 +144,11 @@ nav.bottom button.on span{filter:none}
 .hcard{background:#fff8ea;color:#2a2418;border:2px solid #d9c49a;border-radius:12px;padding:14px 16px;margin:0 auto 16px;max-width:340px;font-family:Georgia,serif;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .hcard .ht{text-align:center;font-size:20px;font-weight:700;color:#1f6f66}.hcard .hs{text-align:center;font-size:13px;color:#7a6a4a;font-style:italic}
 .hcard .hr{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #d9c49a;font-size:15px}.hcard .hr span{text-align:right}
+.fc{background:linear-gradient(#2a7fd4,#145a9e);border-radius:14px;padding:12px;margin-bottom:16px;color:#fff}
+.fc .ft{font-family:'Barlow Condensed';font-size:19px;margin-bottom:8px;text-align:center}
+.fc .fd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fc .fd>div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 2px;text-align:center;display:flex;flex-direction:column;gap:3px;font-size:12px}
+.fc .fi{font-size:26px}.fc .tp{font-size:18px;font-family:'Barlow Condensed'}
 .board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
 .board .bt{color:#fff;font-size:18px;margin-bottom:6px}
 .board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
@@ -667,12 +672,60 @@ const COURSE = [
     ['Mi maleta no ha llegado','My suitcase hasn\'t arrived','',{s:1,enAlt:['My suitcase has not arrived','My case hasn\'t arrived']}],
     ['Perdón, ¿dónde está la salida?','Excuse me, where is the exit?','',{s:1,alt:['perdon donde esta la salida'],enAlt:['Sorry, where is the exit?','Excuse me, where\'s the exit?']}]
   ], signs:[['RECOGIDA DE EQUIPAJES','Baggage reclaim','info'],['ADUANA','Customs','info'],['OBJETOS PERDIDOS','Lost property','info']]}
+  ]},
+{ id:'u9', title:'Beach & weather', sub:'Sea, sand, beach flags, the forecast & days', em:'🏖️', col:'#00b4d8',
+  lessons:[
+  { id:'u9l1', title:'At the beach', items:[
+    ['el mar','the sea','el MAR'],
+    ['la arena','the sand','la a-REH-na'],
+    ['las olas','the waves','las O-las',{enAlt:['waves']}],
+    ['el bañador','swimming costume','el ban-ya-DOR',{alt:['el banador'],enAlt:['the swimsuit','swimming trunks','swimsuit','the swimming costume']}],
+    ['las gafas de sol','sunglasses','las GA-fas deh SOL',{enAlt:['the sunglasses']}],
+    ['nadar','to swim','na-DAR',{enAlt:['swim','swimming']}],
+    ['el socorrista','the lifeguard','el so-ko-REES-ta',{enAlt:['lifeguard']}],
+    ['Vamos a la playa','Let\'s go to the beach','',{s:1,enAlt:['We\'re going to the beach','Let us go to the beach']}],
+    ['¿Se puede nadar aquí?','Can you swim here?','',{s:1,alt:['se puede nadar aqui'],enAlt:['Is it OK to swim here?','Can we swim here?']}],
+    ['Hay muchas olas','There are lots of waves','',{s:1,enAlt:['There are a lot of waves','There are many waves']}]
+  ], signs:[['DUCHAS','Showers','info'],['ZONA DE BAÑO','Swimming area','info']]},
+  { id:'u9l2', title:'Beach flags & safety', items:[
+    ['la bandera verde','green flag: safe to swim','la ban-DEH-ra VER-deh',{flag:'#2e9e5b',enAlt:['green flag','the green flag']}],
+    ['la bandera amarilla','yellow flag: take care','la ban-DEH-ra a-ma-REE-ya',{flag:'#f5c518',enAlt:['yellow flag','the yellow flag']}],
+    ['la bandera roja','red flag: no swimming','la ban-DEH-ra RO-ha',{flag:'#d6332a',enAlt:['red flag','the red flag'],tip:'Red flag means the sea is dangerous. Stay out, even if others go in.'}],
+    ['la bandera azul','Blue Flag: clean beach award','la ban-DEH-ra a-SOOL',{flag:'#1f5fbf',enAlt:['blue flag','the blue flag']}],
+    ['peligro','danger','peh-LEE-gro'],
+    ['la medusa','the jellyfish','la meh-DOO-sa',{enAlt:['jellyfish']}],
+    ['la corriente','the current','la ko-RYEN-teh',{enAlt:['current','the currents']}],
+    ['prohibido bañarse','no swimming','pro-ee-BEE-do ban-YAR-seh',{alt:['prohibido banarse'],enAlt:['swimming forbidden','swimming not allowed']}],
+    ['Hoy hay bandera roja','Today there\'s a red flag','',{s:1,enAlt:['There is a red flag today','Today there is a red flag']}],
+    ['¿Hay medusas?','Are there jellyfish?','',{s:1,alt:['hay medusas'],enAlt:['Are there any jellyfish?']}]
+  ], signs:[['PROHIBIDO BAÑARSE','No swimming','ban'],['PELIGRO','Danger','closed'],['PLAYA SIN SOCORRISTA','No lifeguard on this beach','closed']]},
+  { id:'u9l3', title:'The weather', items:[
+    ['¿qué tiempo hace?','what\'s the weather like?','keh TYEM-po A-seh',{alt:['que tiempo hace'],enAlt:['what is the weather like?','how is the weather?']}],
+    ['hace sol','it\'s sunny','A-seh SOL',{enAlt:['it is sunny']}],
+    ['hace calor','it\'s hot','A-seh ka-LOR',{enAlt:['it is hot']}],
+    ['hace frío','it\'s cold','A-seh FREE-o',{alt:['hace frio'],enAlt:['it is cold']}],
+    ['hace viento','it\'s windy','A-seh VYEN-to',{enAlt:['it is windy']}],
+    ['llueve','it\'s raining','YWEH-veh',{enAlt:['it is raining','it rains']}],
+    ['está nublado','it\'s cloudy','es-TA noo-BLA-do',{alt:['esta nublado'],enAlt:['it is cloudy']}],
+    ['la calima','dusty haze','la ka-LEE-ma',{enAlt:['the haze','haze','dust haze'],tip:'Canary Islands special: hot, dusty air from the Sahara that turns the sky hazy orange.'}],
+    ['¿Qué tiempo hace hoy?','What\'s the weather like today?','',{s:1,alt:['que tiempo hace hoy'],enAlt:['What is the weather like today?','How is the weather today?']}],
+    ['Hoy hace mucho sol','It\'s very sunny today','',{s:1,enAlt:['Today it\'s very sunny','It is very sunny today']}],
+    ['Mañana va a llover','It\'s going to rain tomorrow','',{s:1,alt:['manana va a llover'],enAlt:['Tomorrow it\'s going to rain','It is going to rain tomorrow']}]
+  ]},
+  { id:'u9l4', title:'Days of the week', items:[
+    ['lunes','Monday','LOO-nes'],['martes','Tuesday','MAR-tes'],['miércoles','Wednesday','MYER-ko-les',{alt:['miercoles']}],
+    ['jueves','Thursday','HWEH-ves'],['viernes','Friday','VYER-nes'],['sábado','Saturday','SA-ba-do',{alt:['sabado']}],
+    ['domingo','Sunday','do-MEEN-go',{tip:'Days don\'t take a capital letter in Spanish.'}],
+    ['el fin de semana','the weekend','el feen deh seh-MA-na',{enAlt:['weekend']}],
+    ['Hasta el lunes','See you on Monday','',{s:1,enAlt:['See you Monday','Until Monday']}],
+    ['El sábado vamos a la playa','On Saturday we\'re going to the beach','',{s:1,alt:['el sabado vamos a la playa'],enAlt:['On Saturday we are going to the beach','Saturday we go to the beach']}],
+    ['Hoy es viernes','Today is Friday','',{s:1,enAlt:['It\'s Friday today']}]
+  ], forecast:true}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Beach & weather','Sun, sea, sunbeds & forecasts','🏖️'],
   ['Small talk','Family, work, likes & plans','💬'],
   ['Help & health','Pharmacy, doctor, emergencies','💊'],
   ['Real Tenerife','Canarian words, fiestas & Teide','🌋']
@@ -698,6 +751,10 @@ const HOTELCARD = { title:'Hotel Las Palmeras', rows:[['Desayuno','7:30 – 10:3
 /* Airport departures board used for reading exercises */
 const FLIGHTS = { title:'Aeropuerto Tenerife Sur · Salidas', rows:[['EZY 6214','Bristol','14:05','Embarque'],['EZY 8102','Gatwick','14:40','Retrasado 15:30'],['VY 3021','Madrid','15:10','A tiempo'],['FR 4417','Manchester','15:25','Cancelado'],['BA 2645','Heathrow','16:00','Puerta 14']],
   qs:[['What is happening with the Manchester flight?','It\'s cancelled',['It\'s boarding','It\'s on time','It\'s delayed']],['What is the Gatwick flight\'s status?','Delayed until 15:30',['Boarding now','Cancelled','On time']],['Which flight is boarding now?','Bristol',['Madrid','Manchester','Heathrow']],['Which flight is on time?','Madrid',['Manchester','Gatwick','Bristol']],['Which gate is the Heathrow flight?','Gate 14',['Gate 4','Gate 16','Gate 40']]] };
+
+/* 5-day weather forecast used for reading exercises */
+const FORECAST = { title:'El tiempo en Tenerife Sur', days:[['Lunes','☀️','Sol','27°'],['Martes','⛅','Nubes y sol','25°'],['Miércoles','🌧️','Lluvia','21°'],['Jueves','💨','Viento','24°'],['Viernes','🌫️','Calima','31°']],
+  qs:[['Which day will it rain?','Wednesday',['Monday','Thursday','Friday']],['What will the weather be on Thursday?','Windy',['Sunny','Rainy','Hazy']],['Which is the hottest day?','Friday',['Monday','Tuesday','Thursday']],['What is the temperature on Monday?','27°',['21°','25°','31°']],['What is forecast for Friday?','Calima (dusty haze)',['Rain','Snow','Clouds']]] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -891,6 +948,7 @@ function typesFor(it, harder){
   if(it.num!=null && canListen()) t.push('num_listen');
   if(it.dir) t.push('dir','dir');
   if(it.col) t.push('colour','colour');
+  if(it.flag) t.push('flag','flag');
   if(tokens(it.es).length>=2) t.push('tiles');
   return t;
 }
@@ -918,6 +976,7 @@ function genLesson(l){
   if(l.receipt) receiptQs(2).forEach(q=>rest.push(q));
   if(l.hotelcard) hotelQs(1).forEach(q=>rest.push(q));
   if(l.flights) flightQs(2).forEach(q=>rest.push(q));
+  if(l.forecast) forecastQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -940,8 +999,10 @@ function genTest(u){
   if(u.lessons.some(l=>l.receipt)) q.push(receiptQs(1)[0]);
   if(u.lessons.some(l=>l.hotelcard)) q.push(hotelQs(1)[0]);
   if(u.lessons.some(l=>l.flights)) q.push(flightQs(1)[0]);
+  if(u.lessons.some(l=>l.forecast)) q.push(forecastQs(1)[0]);
   return shuffle(q);
 }
+function forecastQs(n){ return shuffle(FORECAST.qs).slice(0,n).map(([q,a,d])=>({type:'forecast',q,a,opts:shuffle([a,...d])})); }
 function flightQs(n){ return shuffle(FLIGHTS.qs).slice(0,n).map(([q,a,d])=>({type:'flights',q,a,opts:shuffle([a,...d])})); }
 function hotelQs(n){ return shuffle(HOTELCARD.qs).slice(0,n).map(([q,a,d])=>({type:'hotelcard',q,a,opts:shuffle([a,...d])})); }
 function receiptQs(n){ return shuffle(RECEIPT.qs).slice(0,n).map(([q,a,d])=>({type:'receipt',q,a,opts:shuffle([a,...d])})); }
@@ -1181,6 +1242,22 @@ const RENDER={
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  forecast(ex,a){
+    const F=FORECAST;
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="fc"><div class="ft">${esc(F.title)}</div><div class="fd">${F.days.map(d=>`<div><b>${esc(d[0].slice(0,3))}</b><span class="fi">${d[1]}</span><span>${esc(d[2])}</span><b class="tp">${esc(d[3])}</b></div>`).join('')}</div></div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>16)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Lun Mar Mié Jue Vie = Mon Tue Wed Thu Fri. Lluvia = rain, Viento = wind, Nubes = clouds.'));
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  flag(ex,a){
+    const it=ex.item;
+    const fl=c=>`<svg viewBox="0 0 120 120" width="110" height="110" style="display:block;margin:0 auto"><rect x="22" y="10" width="6" height="104" rx="3" fill="#8a8f99"/><path d="M28 14 C50 6 70 26 100 16 L100 62 C70 72 50 52 28 60 Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg>`;
+    a.innerHTML=`<div class="prompt">What does this beach flag mean?</div><div class="card" style="text-align:center;padding:18px">${fl(it.flag)}<div class="row" style="justify-content:center;margin-top:8px">${canListen()?`<button class="speak sm" data-say="${esc(it.es)}">🔊</button>`:''}<b style="font-size:20px">${esc(it.es)}</b></div></div>`;
+    if(canListen()) say(it.es);
+    const flags=Object.values(ITEMS).filter(c=>c.flag);
+    const sel=optionGrid(a,shuffle(flags).map(o=>({label:cap(o.en.split(': ')[1]||o.en),it:o})));
+    getAnswer=()=>{ const x=sel(); return {ok:x.it===it, correct:`${it.es} = ${it.en}`}; };
   },
   flights(ex,a){
     const F=FLIGHTS; const col=s=>/Cancel/.test(s)?'#ff5c5c':/Retras/.test(s)?'#ffb52e':/Embarque/.test(s)?'#3ecf7a':'#cfd6e4';
@@ -1678,7 +1755,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.9 · units 1–8 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v2.0 · units 1–9 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
