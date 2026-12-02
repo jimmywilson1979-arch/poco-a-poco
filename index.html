@@ -535,7 +535,8 @@ const PICS={'buenos días':'buenos-dias','buenas tardes':'buenas-tardes','buenas
  'agua con gas':'agua-con-gas','agua sin gas':'agua-sin-gas','un vino tinto':'vino-tinto','un zumo de naranja':'zumo-de-naranja',
  'una tapa':'tapa','un bocadillo':'bocadillo','papas arrugadas':'papas-arrugadas','queso':'queso','jamón':'jamon','aceitunas':'aceitunas','pan':'pan',
  'la cuenta, por favor':'la-cuenta',
- 'la guagua':'guagua','la parada':'parada','un billete':'billete','un taxi':'taxi','el aeropuerto':'aeropuerto','el coche':'coche','la gasolinera':'gasolinera','la playa':'playa','el hotel':'hotel'};
+ 'la guagua':'guagua','la parada':'parada','un billete':'billete','un taxi':'taxi','el aeropuerto':'aeropuerto','el coche':'coche','la gasolinera':'gasolinera','la playa':'playa','el hotel':'hotel',
+ 'una mesa':'mesa','la carta':'carta','el pescado':'pescado','el pollo':'pollo','la ensalada':'ensalada','la sopa':'sopa','las patatas fritas':'patatas-fritas','el helado':'helado','el flan':'flan'};
 /* One Tenerife scene per unit (art library spanish/scenes) */
 const UNIT_SCENES=['u01-hola-plaza','u02-market-stall','u03-seafront-cafe','u04-guagua-coast-road','u05-canarian-restaurant','u06-indoor-market','u07-hotel-pool','u08-airport','u09-black-sand-beach','u10-small-talk-plaza','u11-pharmacy','u12-teide-village'];
 
@@ -1192,6 +1193,8 @@ async function gemini(system, contents, {temp=0.6}={}){
     catch(e){ lastErr='Network problem reaching Gemini.'; await sleep(800); continue; }
     if(res.ok){
       const d=await res.json(); const parts=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
+      try{ const u=d.usageMetadata||{}; const mk=today().slice(0,7); S.usage=S.usage||{}; const m=S.usage[mk]=S.usage[mk]||{calls:0,inp:0,out:0,photos:0};
+        m.calls++; m.inp+=u.promptTokenCount||0; m.out+=(u.candidatesTokenCount||0)+(u.thoughtsTokenCount||0); if(contents.some(c=>(c.parts||[]).some(p=>p.inlineData))) m.photos++; save(); }catch(e){}
       const txt=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').replace(/^```(json)?|```$/g,'').trim();
       if(!txt){ lastErr='Empty reply from Gemini.'; continue; }
       if(model!==S.set.model){ S.set.model=model; save(); }
@@ -1440,7 +1443,9 @@ function renderSettings(){
     ${fromSS?'<p class="small" style="color:var(--green)">✓ Using the key you saved in Style Studio.</p>':''}
     <label class="f">API key</label><input id="sKey" type="password" placeholder="${fromSS?'Using Style Studio key':'Paste your Gemini API key'}" value="${esc(S.set.key)}">
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="sKeySave" style="font-size:17px">Save</button><button class="btn ghost" id="sKeyTest" style="font-size:17px">Test</button><div class="sp"></div><a class="small" style="color:var(--blue)" href="https://aistudio.google.com/app/apikey" target="_blank">Get a key</a></div>
-    <div id="sKeyMsg" class="small muted" style="margin-top:8px">${S.set.model?'Model: '+esc(S.set.model):''}</div></div>
+    <div id="sKeyMsg" class="small muted" style="margin-top:8px">${S.set.model?'Model: '+esc(S.set.model):''}</div>
+    ${(()=>{ const m=(S.usage||{})[today().slice(0,7)]; if(!m) return '<p class="muted small" style="margin-bottom:0">No Gemini use yet this month.</p>'; const tok=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':n;
+      return `<div class="small" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><b>This month:</b> ${m.calls} requests (${m.photos} photo${m.photos===1?'':'s'}) · ${tok(m.inp)} tokens in · ${tok(m.out)} out<div class="muted" style="margin-top:4px">On Google's free tier this costs nothing. On the paid tier a photo is roughly 1–2p and a translation well under 1p.</div></div>`; })()}</div>
   <div class="card"><h3 style="font-size:22px">Open on another device</h3><p class="muted small">Scan with your tablet, or tap the link.</p><div id="qr" style="text-align:center;margin:10px 0"></div><a id="selfLink" style="color:var(--blue);word-break:break-all"></a></div>
   <div class="card"><h3 style="font-size:22px">Your progress</h3><p class="muted small">Saved on this device only. Back it up so you can move it to another phone.</p>
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
