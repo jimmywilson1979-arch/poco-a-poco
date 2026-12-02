@@ -459,7 +459,7 @@ function onlineSay(text,{slow=false}={}){
   const t=cleanTTS(text).slice(0,190);
   const a=new Audio(); a.referrerPolicy='no-referrer'; a.src=`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=es&ttsspeed=${slow?0.35:1}&q=${encodeURIComponent(t)}`;
   a.playbackRate = slow?0.85:1; ONL=a;
-  a.play().catch(()=>{ toast('Couldn\'t play the voice. Check your volume and connection.'); });
+  a.play().catch(()=>{ if(!window._vWarn){ window._vWarn=1; toast('Couldn\'t play the voice. Check your volume and connection.'); } });
 }
 function phoneSay(text,{slow=false,onFail}={}){
   const ss=speechSynthesis;
@@ -510,7 +510,7 @@ function checkTyped(ans, item){
     if(a===n){ const accOk = normKeepAcc(ans)===normKeepAcc(item.es) || deacc(item.es)===item.es || (item.alt||[]).some(x=>normKeepAcc(x)===normKeepAcc(ans));
       return {ok:true, note: accOk?'':'Watch the accents: '+item.es}; }
   }
-  for(const t of targets){ const n=norm(t); const d=lev(a,n); if(d<=1 && n.length>=4 || d<=2 && n.length>=12) return {ok:true,note:'Small typo, the answer is: '+item.es}; }
+  for(const t of targets){ const n=norm(t); const d=lev(a,n); const allow = n.length<4?0 : n.length<8?1 : n.length<14?2 : 3; if(d<=allow) return {ok:true,note:'Nearly spot on! It\'s spelled: '+item.es}; }
   return {ok:false};
 }
 function checkEnglish(ans,item){
@@ -550,8 +550,8 @@ function distract(item, field, n, filter=()=>true){
 function typesFor(it, harder){
   const t=[];
   if(isSent(it)){ t.push('tiles','tiles','tiles_rev'); if(canSpeak()) t.push('speak'); if(canListen()) t.push('listen_tiles'); return t; }
-  t.push('mc_en_es','type'); if(!harder) t.push('mc_es_en');
-  if(canListen()){ t.push('listen_pick'); if(harder && it.es.length<=22) t.push('listen_type'); }
+  t.push('mc_en_es'); if(!S.set.noType) t.push('type'); if(!harder) t.push('mc_es_en');
+  if(canListen()){ t.push('listen_pick'); if(harder && it.es.length<=22 && !S.set.noType) t.push('listen_type'); }
   if(canSpeak()) t.push('speak');
   if(it.em) t.push('pic');
   if(it.num!=null && canListen()) t.push('num_listen');
@@ -758,16 +758,15 @@ const RENDER={
   },
   listen_type(ex,a){
     const it=ex.item;
-    a.innerHTML=`<div class="prompt">Type what you hear</div><div class="row" style="margin-bottom:18px">${speakBtns(it.es)}</div><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Spanish">`;
-    say(it.es); typeBox(a);
+    a.innerHTML=`<div class="prompt">Type what you hear</div><div class="row" style="margin-bottom:18px">${speakBtns(it.es)}</div>${typeUI(it)}`;
+    say(it.es); typeBox(a,it,ex);
     getAnswer=()=>{ const v=$('#ans').value; const r=checkTyped(v,it); return {ok:r.ok,note:r.note,correct:it.es,correctEn:it.en}; };
     cantListenLink(a);
   },
   type(ex,a){
     const it=ex.item;
-    a.innerHTML=`<div class="prompt">Write this in Spanish</div><div class="bubble" style="margin-bottom:16px">${esc(cap(it.en))}</div><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Spanish">
-    <div class="muted small" style="margin-top:8px">Accents are optional. I'll show you where they go.</div>`;
-    typeBox(a);
+    a.innerHTML=`<div class="prompt">Write this in Spanish</div><div class="bubble" style="margin-bottom:16px">${esc(cap(it.en))}</div>${typeUI(it)}`;
+    typeBox(a,it,ex);
     getAnswer=()=>{ const v=$('#ans').value; let r=checkTyped(v,it); if(!r.ok){ for(const o of Object.values(ITEMS)){ if(o!==it && [o.en,...(o.enAlt||[])].map(norm).includes(norm(it.en))){ const r2=checkTyped(v,o); if(r2.ok){ r={ok:true,note:'Also right! Another way: '+it.es}; break; } } } } return {ok:r.ok,note:r.note,correct:it.es,sayIt:canListen()?it.es:null}; };
   },
   pic(ex,a){
@@ -855,7 +854,18 @@ const RENDER={
     getAnswer=()=>null;
   }
 };
-function typeBox(a){ const i=$('#ans'); i.oninput=()=>ready(i.value.trim().length>0); i.onkeydown=e=>{ if(e.key==='Enter' && i.value.trim()) doCheck(); }; setTimeout(()=>i.focus(),150); }
+function cleanTarget(it){ return String(it.es).replace(/[¿?¡!.,;:…]/g,'').replace(/\s+/g,' ').trim(); }
+function pattern(it){ return cleanTarget(it).split(' ').map(w=>[...w].map((c,i)=>i===0?c:'_').join(' ')).join('&nbsp;&nbsp;&nbsp;'); }
+function typeUI(it){
+  return `<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Spanish">
+  ${S.set.typeHints!==false?`<div id="pat" class="say" style="margin-top:10px;font-size:20px;letter-spacing:1px">${pattern(it)}</div>`:''}
+  <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:8px"><button class="chip" id="hintBtn">💡 Next letter</button><button class="chip" id="optBtn">🔤 Show me options</button></div>
+  <div class="muted small" style="margin-top:10px">Spelling doesn't need to be perfect, and accents are optional.</div>`;
+}
+function typeBox(a,it,ex){ const i=$('#ans'); i.oninput=()=>ready(i.value.trim().length>0); i.onkeydown=e=>{ if(e.key==='Enter' && i.value.trim()) doCheck(); }; setTimeout(()=>i.focus(),150);
+  const hb=$('#hintBtn'); if(hb) hb.onclick=()=>{ const t=cleanTarget(it); const v=deacc(i.value.toLowerCase()); const td=deacc(t.toLowerCase()); let k=0; while(k<v.length && k<td.length && v[k]===td[k]) k++; i.value=t.slice(0,Math.min(k+1,t.length)); i.focus(); ready(true); };
+  const ob=$('#optBtn'); if(ob) ob.onclick=()=>{ const nt = tokens(it.es).length>=2 ? (ex.type==='listen_type'?'listen_tiles':'tiles') : (ex.type==='listen_type'?'listen_pick':'mc_en_es'); ex.type=nt; const area=$('#exArea'); area.innerHTML=''; ready(false); RENDER[nt](ex,area); };
+}
 function cantListenLink(a){ const d=el('div',{class:'skipline'}); const b=el('button',{},"Can't listen now"); b.onclick=()=>{ S.set.noListenUntil=Date.now()+60*60*1000; save(); toast('Listening off for an hour'); SES.queue=SES.queue.filter(q=>!['listen_pick','listen_type','num_listen','price','listen_tiles'].includes(q.type)); SES.current.type='intro'; showResult({ok:true}); }; d.appendChild(b); a.appendChild(d); }
 function tileEx(ex,a,lang,audio=false){
   const it=ex.item; const target = lang==='es'? it.es : it.en;
@@ -973,7 +983,7 @@ async function gemini(system, contents, {temp=0.6}={}){
   const key=geminiKey(); if(!key) throw new Error('NOKEY');
   if(!navigator.onLine) throw new Error('You\'re offline. The translator and chat need a connection.');
   const tried=new Set(); let model=S.set.model||DEFAULT_MODEL; let lastErr='';
-  for(let attempt=0;attempt<6;attempt++){
+  for(let attempt=0;attempt<8;attempt++){
     tried.add(model);
     let res;
     try{ res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
@@ -988,12 +998,12 @@ async function gemini(system, contents, {temp=0.6}={}){
     }
     let m=''; try{ m=(await res.json()).error.message; }catch(e){}
     if(res.status===400&&/api key/i.test(m) || res.status===401 || res.status===403) throw new Error('Gemini rejected the key: '+(m||res.status));
-    lastErr = res.status===429 ? 'Gemini\'s free-tier limit was hit. Wait a minute and try again.' : res.status>=500 ? 'Gemini is very busy right now. Try again in a minute.' : 'Gemini error '+res.status+(m?': '+m:'');
+    lastErr = res.status===429 ? 'Gemini\'s free-tier limit was hit. Wait a minute and try again.' : res.status>=500 ? 'Gemini is very busy right now.' : 'Gemini error '+res.status+(m?': '+m:'');
     // busy on the first try: wait a moment and retry the same model once
     if(res.status>=500 && attempt===0){ await sleep(1200); tried.delete(model); continue; }
     // otherwise move on to another model
     const list=await listModels(key); const nxt=list.find(x=>!tried.has(x));
-    if(!nxt) break; model=nxt; toastOnce('Gemini busy, trying '+model+'…');
+    if(!nxt){ if(attempt<5){ await sleep(2500); tried.clear(); model=S.set.model||DEFAULT_MODEL; continue; } break; } model=nxt;
   }
   throw new Error(lastErr||'Gemini didn\'t respond. Try again shortly.');
 }
@@ -1034,7 +1044,7 @@ async function doTranslate(){
   try{
     const r=await gemini(sys,[{role:'user',parts:[{text}]}],{temp:0.3});
     lastTr=r; showTr(r);
-  }catch(e){ out.innerHTML = e.message==='NOKEY'? keyMissingHTML() : `<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`; }
+  }catch(e){ out.innerHTML = e.message==='NOKEY'? keyMissingHTML() : `<div class="card"><div style="color:var(--bad);margin-bottom:10px">${esc(e.message)}</div><button class="btn ghost full" id="trRetry">Try again</button></div>`; const rb=$('#trRetry'); if(rb) rb.onclick=doTranslate; }
 }
 function showTr(r){
   const out=$('#trOut'); const es=r.spanish||'', en=r.english||'';
@@ -1107,7 +1117,7 @@ function drawMsg(m){
   }
   else if(m.k==='me') log.appendChild(el('div',{class:'msg me'},esc(m.text)));
   else if(m.k==='fix') log.appendChild(el('div',{class:'fix'},'✏️ '+esc(m.text)));
-  else if(m.k==='err') log.appendChild(el('div',{class:'fix',style:'color:#ff9b9b'},esc(m.text)));
+  else if(m.k==='err'){ const d=el('div',{class:'fix',style:'color:#ff9b9b'},esc(m.text)+(m.retry!=null?' <button style="color:var(--sun);font-weight:700;text-decoration:underline">Try again</button>':'')); const b=d.querySelector('button'); if(b) b.onclick=()=>{ d.remove(); CHAT.log=CHAT.log.filter(x=>x!==m); chatTurn(m.retry,m.hidden); }; log.appendChild(d); }
   window.scrollTo(0,document.body.scrollHeight);
 }
 function pushMsg(m){ CHAT.log.push(m); drawMsg(m); }
@@ -1123,7 +1133,7 @@ async function chatTurn(text,hidden=false){
     pushMsg({k:'ai',es:r.reply||'',en:r.reply_en||'',sug:r.suggestion||'',sugEn:r.suggestion_en||''});
     if(S.set.autoSpeak) say(r.reply||'');
     if(!hidden){ CHAT.turns=(CHAT.turns||0)+1; if(CHAT.turns===4){ const d=today(); S.days[d]=(S.days[d]||0)+5; S.xp+=5; save(); updXP(); toast('+5 XP for chatting 💬'); } }
-  }catch(e){ ty.remove(); CHAT.hist.pop(); pushMsg({k:'err',text:e.message==='NOKEY'?'Add your Gemini key in Settings first.':e.message}); }
+  }catch(e){ ty.remove(); CHAT.hist.pop(); pushMsg({k:'err',text:e.message==='NOKEY'?'Add your Gemini key in Settings first.':e.message, retry:e.message==='NOKEY'?null:text, hidden}); }
   CHAT.busy=false;
 }
 
@@ -1142,6 +1152,8 @@ function renderSettings(){
     <label class="f">Specific voice</label><select id="sVoice"><option value="">Automatic</option>${voices.map(v=>`<option ${S.set.voice===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
     <label class="f">Speed: <span id="rateV">${S.set.rate}</span></label><input type="range" id="sRate" min="0.6" max="1.2" step="0.05" value="${S.set.rate}" style="padding:0">
     <button class="btn ghost full" style="margin-top:12px" id="sTest">🔊 Test voice</button>
+    <div class="switch"><span>Typing: show letter hints (g _ _ _ _ _ s)</span><input type="checkbox" id="sTh" ${S.set.typeHints!==false?'checked':''}></div>
+    <div class="switch"><span>Typing exercises</span><input type="checkbox" id="sTy" ${S.set.noType?'':'checked'}></div>
     <div class="switch"><span>Sound effects</span><input type="checkbox" id="sSfx" ${S.set.sfx?'checked':''}></div>
     <div class="switch"><span>Speaking exercises${Date.now()<S.set.noSpeakUntil?' <span class="muted small">(paused)</span>':''}</span><input type="checkbox" id="sSpk" ${Date.now()>S.set.noSpeakUntil?'checked':''} ${SR?'':'disabled'}></div>
     <div class="switch" style="border:0"><span>Listening exercises${Date.now()<S.set.noListenUntil?' <span class="muted small">(paused)</span>':''}</span><input type="checkbox" id="sLst" ${Date.now()>S.set.noListenUntil?'checked':''}></div>
@@ -1156,7 +1168,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.1 · units 1–3 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.2 · units 1–3 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
@@ -1165,6 +1177,8 @@ function renderSettings(){
   $('#sTest').onclick=()=>say('Hola, ¿qué tal? Quisiera una caña, por favor.');
   t.querySelectorAll('[data-tts]').forEach(b=>b.onclick=()=>{ S.set.tts=b.dataset.tts; S.set.ttsOK=false; ttsMiss=0; save(); renderSettings(); say('Hola, buenos días'); });
   $('#sSfx').onchange=e=>{ S.set.sfx=e.target.checked; save(); };
+  $('#sTh').onchange=e=>{ S.set.typeHints=e.target.checked; save(); };
+  $('#sTy').onchange=e=>{ S.set.noType=!e.target.checked; save(); };
   $('#sSpk').onchange=e=>{ S.set.noSpeakUntil=e.target.checked?0:Date.now()+3650*864e5; save(); };
   $('#sLst').onchange=e=>{ S.set.noListenUntil=e.target.checked?0:Date.now()+3650*864e5; save(); };
   $('#sKeySave').onclick=()=>{ S.set.key=$('#sKey').value.trim(); S.set.model=''; save(); $('#sKeyMsg').textContent=S.set.key?'Saved on this device.':'Cleared.'; };
