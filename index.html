@@ -138,6 +138,10 @@ nav.bottom button.on span{filter:none}
 .signwrap{display:flex;justify-content:center;margin:6px 0 18px}
 .signwrap svg{max-width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .menu{background:#1d2a22;border:8px solid #6b4a2b;border-radius:10px;padding:14px 16px;font-family:'Barlow Condensed';color:#f1efe6;margin-bottom:16px}
+.board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
+.board .bt{color:#fff;font-size:18px;margin-bottom:6px}
+.board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
+.board .br span:last-child{text-align:right}.board .bh{color:#8a92a3;font-size:15px;border-top:0}
 .menu h3{text-align:center;font-size:24px;color:#ffe9a8;margin-bottom:8px}
 .menu .mr{display:flex;justify-content:space-between;font-size:20px;padding:3px 0;border-bottom:1px dotted rgba(255,255,255,.15)}
 
@@ -378,12 +382,65 @@ const COURSE = [
     ['Perdón, ¿dónde están los servicios?','Excuse me, where are the toilets?','',{s:1,alt:['perdon donde estan los servicios']}]
   ], signs:[['ASEOS','Toilets','wc'],['CABALLEROS','Gents','wc'],['SEÑORAS','Ladies','wc'],['PROHIBIDO FUMAR','No smoking','ban'],['EMPUJE','Push','door'],['TIRE','Pull','door'],['MENÚ DEL DÍA','Set menu of the day','board']],
   menu:true }
+  ]},
+{ id:'u4', title:'Getting around', sub:'Directions, guaguas, taxis & road signs', em:'🚌', col:'#4c9fff',
+  lessons:[
+  { id:'u4l1', title:'Asking the way', items:[
+    ['¿dónde está…?','where is…?','DON-deh es-TA',{alt:['donde esta','dónde está'],enAlt:['where is'],tip:'Put any place after it: ¿dónde está el hotel?'}],
+    ['la playa','the beach','la PLA-ya',{em:'🏖️'}],
+    ['el hotel','the hotel','el o-TEL',{em:'🏨',tip:'The h is silent: o-TEL.'}],
+    ['el centro','the town centre','el SEN-tro',{enAlt:['the centre','the center','the city centre','the town center']}],
+    ['la estación de guaguas','the bus station','la es-ta-SYON deh GWA-gwas',{alt:['la estacion de guaguas']}],
+    ['cerca','near','SER-ka',{enAlt:['close','nearby']}],
+    ['lejos','far','LEH-hos',{enAlt:['far away']}],
+    ['¿está lejos?','is it far?','es-TA LEH-hos',{alt:['esta lejos']}],
+    ['¿Dónde está la playa?','Where is the beach?','',{s:1,alt:['donde esta la playa']}],
+    ['¿Dónde está el hotel?','Where is the hotel?','',{s:1,alt:['donde esta el hotel']}],
+    ['Perdón, ¿está cerca?','Excuse me, is it near?','',{s:1,alt:['perdon esta cerca'],enAlt:['Excuse me, is it close?','Sorry, is it near?']}]
+  ], signs:[['CENTRO','Town centre','road'],['PLAYA','Beach','road'],['INFORMACIÓN TURÍSTICA','Tourist information','info']]},
+  { id:'u4l2', title:'Directions', items:[
+    ['a la derecha','to the right','a la deh-REH-cha',{dir:'r',enAlt:['on the right','right']}],
+    ['a la izquierda','to the left','a la ees-KYER-da',{dir:'l',enAlt:['on the left','left'],tip:'In Tenerife the z sounds like an s: ees-KYER-da.'}],
+    ['todo recto','straight on','TO-do REK-to',{dir:'u',enAlt:['straight ahead']}],
+    ['la calle','the street','la KA-yeh',{enAlt:['the road']}],
+    ['la primera','the first','la pree-MEH-ra',{enAlt:['the first one']}],
+    ['la segunda','the second','la seh-GOON-da',{enAlt:['the second one']}],
+    ['gire','turn','HEE-reh',{tip:'The polite "turn" locals use when giving directions.'}],
+    ['allí','over there','a-YEE',{alt:['alli'],enAlt:['there']}],
+    ['Todo recto y a la derecha','Straight on and to the right','',{s:1,enAlt:['Straight on and on the right','Straight ahead and to the right']}],
+    ['Gire a la izquierda','Turn left','',{s:1,dir:'l',enAlt:['Turn to the left']}],
+    ['La segunda calle a la derecha','The second street on the right','',{s:1,enAlt:['The second street to the right']}]
+  ], signs:[['TODAS DIRECCIONES','All directions','road'],['DESVÍO','Diversion','diversion'],['DIRECCIÓN PROHIBIDA','No entry','noentry']]},
+  { id:'u4l3', title:'Buses & taxis', items:[
+    ['la guagua','the bus','la GWA-gwa',{em:'🚌',enAlt:['bus'],tip:'A Canarian word! On the mainland it\'s el autobús, but in Tenerife everyone says guagua.'}],
+    ['la parada','the bus stop','la pa-RA-da',{em:'🚏',enAlt:['the stop']}],
+    ['un billete','a ticket','oon bee-YEH-teh',{em:'🎫'}],
+    ['un taxi','a taxi','oon TAK-see',{em:'🚕'}],
+    ['el aeropuerto','the airport','el a-eh-ro-PWER-to',{em:'✈️',tip:'Tenerife has two: Aeropuerto Sur (south, most holiday flights) and Aeropuerto Norte.'}],
+    ['¿a qué hora sale?','what time does it leave?','a keh O-ra SA-leh',{alt:['a que hora sale'],enAlt:['when does it leave?']}],
+    ['la próxima parada','the next stop','la PROK-see-ma pa-RA-da',{alt:['la proxima parada']}],
+    ['aquí, por favor','here, please','a-KEE por fa-VOR',{alt:['aqui por favor'],tip:'Tell the taxi or bus driver where to stop.'}],
+    ['Al aeropuerto, por favor','To the airport, please','',{s:1}],
+    ['Un billete a Santa Cruz, por favor','A ticket to Santa Cruz, please','',{s:1}],
+    ['¿Esta guagua va a Los Cristianos?','Does this bus go to Los Cristianos?','',{s:1,alt:['esta guagua va a los cristianos']}]
+  ], signs:[['PARADA','Bus stop','bus'],['SALIDAS','Departures','info'],['LLEGADAS','Arrivals','info']], board:true},
+  { id:'u4l4', title:'Car & road signs', items:[
+    ['el coche','the car','el KO-cheh',{em:'🚗'}],
+    ['alquilar un coche','to hire a car','al-kee-LAR oon KO-cheh',{enAlt:['to rent a car','hire a car','rent a car']}],
+    ['la gasolinera','the petrol station','la ga-so-lee-NEH-ra',{em:'⛽',enAlt:['the gas station']}],
+    ['el aparcamiento','the car park','el a-par-ka-MYEN-to',{em:'🅿️',enAlt:['the parking']}],
+    ['la autopista','the motorway','la ow-to-PEES-ta',{em:'🛣️',enAlt:['the highway']}],
+    ['el mapa','the map','el MA-pa',{em:'🗺️'}],
+    ['estoy perdido','I\'m lost','es-TOY per-DEE-do',{enAlt:['I am lost'],tip:'A woman says estoy perdida.'}],
+    ['Quisiera alquilar un coche','I would like to hire a car','',{s:1,enAlt:['I\'d like to hire a car','I would like to rent a car','I\'d like to rent a car']}],
+    ['Perdón, estoy perdido','Excuse me, I\'m lost','',{s:1,alt:['perdon estoy perdido'],enAlt:['Sorry, I\'m lost','Excuse me, I am lost']}],
+    ['¿Dónde está la gasolinera?','Where is the petrol station?','',{s:1,alt:['donde esta la gasolinera'],enAlt:['Where is the gas station?']}]
+  ], signs:[['CEDA EL PASO','Give way','yield'],['PROHIBIDO APARCAR','No parking','ban'],['APARCAMIENTO','Car park','road']]}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Getting around','Directions, the guagua (bus) & road signs','🚌'],
   ['At the restaurant','Menus, ordering food, allergies','🍽️'],
   ['Shops & markets','Sizes, colours, bargains','🛍️'],
   ['Hotel & apartment','Checking in, problems, the pool','🏨'],
@@ -393,6 +450,10 @@ const COMING = [
   ['Help & health','Pharmacy, doctor, emergencies','💊'],
   ['Real Tenerife','Canarian words, fiestas & Teide','🌋']
 ];
+
+/* The bus station departures board used for reading exercises */
+const BOARD = { title:'Estación de guaguas · Salidas', rows:[
+  ['110','Santa Cruz','09:30'],['111','Los Cristianos','10:15'],['343','Puerto de la Cruz','11:00'],['450','Aeropuerto Sur','11:45'],['473','Los Gigantes','12:20'] ] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -570,12 +631,13 @@ function distract(item, field, n, filter=()=>true){
 }
 function typesFor(it, harder){
   const t=[];
-  if(isSent(it)){ t.push('tiles','tiles','tiles_rev'); if(canSpeak()) t.push('speak'); if(canListen()) t.push('listen_tiles'); return t; }
+  if(isSent(it)){ t.push('tiles','tiles','tiles_rev'); if(it.dir) t.push('dir'); if(canSpeak()) t.push('speak'); if(canListen()) t.push('listen_tiles'); return t; }
   t.push('mc_en_es'); if(!S.set.noType) t.push('type'); if(!harder) t.push('mc_es_en');
   if(canListen()){ t.push('listen_pick'); if(harder && it.es.length<=22 && !S.set.noType) t.push('listen_type'); }
   if(canSpeak()) t.push('speak');
   if(it.img||it.em) t.push('pic');
   if(it.num!=null && canListen()) t.push('num_listen');
+  if(it.dir) t.push('dir','dir');
   if(tokens(it.es).length>=2) t.push('tiles');
   return t;
 }
@@ -598,6 +660,7 @@ function genLesson(l){
   shuffle(SIGNS.filter(s=>s.lesson===l.id)).slice(0,2).forEach(s=>rest.push(signEx(s)));
   if(l.prices && canListen()) shuffle(l.prices).slice(0,2).forEach(p=>rest.push({type:'price',p,all:l.prices}));
   if(l.menu) menuQs(2).forEach(q=>rest.push(q));
+  if(l.board) boardQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -615,7 +678,15 @@ function genTest(u){
   shuffle(SIGNS.filter(s=>s.unit===u.id)).slice(0,2).forEach(s=>q.push(signEx(s)));
   const pl=u.lessons.find(l=>l.prices); if(pl && canListen()) q.push({type:'price',p:pick(pl.prices),all:pl.prices});
   if(u.lessons.some(l=>l.menu)) q.push(menuQs(1)[0]);
+  if(u.lessons.some(l=>l.board)) q.push(boardQs(1)[0]);
   return shuffle(q);
+}
+function boardQs(n){
+  const R=BOARD.rows, qs=[]; const others=(arr,x)=>shuffle(arr.filter(v=>v!==x)).slice(0,3);
+  const a=pick(R); qs.push({type:'board',q:`What time does the guagua to ${a[1]} leave?`,a:a[2],opts:shuffle([a[2],...others(R.map(r=>r[2]),a[2])])});
+  const b=pick(R.filter(r=>r!==a)); qs.push({type:'board',q:`Where does line ${b[0]} go?`,a:b[1],opts:shuffle([b[1],...others(R.map(r=>r[1]),b[1])])});
+  const c=R.find(r=>/Aeropuerto/.test(r[1])); qs.push({type:'board',q:'Which line goes to the airport?',a:c[0],opts:shuffle([c[0],...others(R.map(r=>r[0]),c[0])])});
+  return shuffle(qs).slice(0,n);
 }
 function menuQs(n){
   const qs=[];
@@ -645,6 +716,11 @@ function signSVG(s){
     case 'door': body=`<rect width="${W}" height="${Hh}" rx="12" fill="#c9ced6"/><rect x="10" y="10" width="${W-20}" height="${Hh-20}" rx="8" fill="#dfe3e9" stroke="#9aa1ab" stroke-width="2"/><circle cx="22" cy="22" r="4" fill="#8a919b"/><circle cx="${W-22}" cy="22" r="4" fill="#8a919b"/><circle cx="22" cy="${Hh-22}" r="4" fill="#8a919b"/><circle cx="${W-22}" cy="${Hh-22}" r="4" fill="#8a919b"/>`+txt('#222'); break;
     case 'board': body=`<rect width="${W}" height="${Hh}" rx="8" fill="#7a5230"/><rect x="10" y="10" width="${W-20}" height="${Hh-20}" rx="4" fill="#1f2a24"/>`+txt('#f3f0e4','Barlow',700); break;
     case 'hours': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff" stroke="#333" stroke-width="3"/><text x="${W/2}" y="${Hh-22}" text-anchor="middle" font-family="Barlow" font-size="18" fill="#555">9:00 – 14:00 · 17:00 – 20:00</text>`+txt('#222','Barlow Condensed',800,-14); break;
+    case 'road': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#1d4fa8"/><rect x="7" y="7" width="${W-14}" height="${Hh-14}" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M${W-46} 62 l22 13 l-22 13 z" fill="#fff"/>`+`<g transform="translate(-14,0)">${txt('#fff')}</g>`; break;
+    case 'diversion': body=`<rect width="${W}" height="${Hh}" rx="8" fill="#ffcc00"/><rect x="7" y="7" width="${W-14}" height="${Hh-14}" rx="5" fill="none" stroke="#111" stroke-width="4"/><path d="M${W-50} 58 l24 17 l-24 17 z" fill="#111"/>`+`<g transform="translate(-16,0)">${txt('#111')}</g>`; break;
+    case 'noentry': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff"/><circle cx="52" cy="${Hh/2}" r="34" fill="#d6332a"/><rect x="28" y="${Hh/2-7}" width="48" height="14" fill="#fff"/>`+`<g transform="translate(44,0)">${txt('#d6332a')}</g>`; break;
+    case 'yield': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff"/><path d="M18 34 L96 34 L57 112 Z" fill="#fff" stroke="#d6332a" stroke-width="10" stroke-linejoin="round"/>`+`<g transform="translate(50,0)">${txt('#222')}</g>`; break;
+    case 'bus': body=`<rect width="${W}" height="${Hh}" rx="10" fill="#1d4fa8"/><rect x="18" y="30" width="80" height="90" rx="10" fill="#fff"/><text x="58" y="92" text-anchor="middle" font-size="48" font-family="sans-serif">🚌</text>`+`<g transform="translate(46,0)">${txt('#fff')}</g>`; break;
     default: body=`<rect width="${W}" height="${Hh}" rx="10" fill="#fff"/>`+txt('#222');
   }
   return `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
@@ -736,7 +812,7 @@ function speakBtns(text, big=true){ return `<button class="speak ${big?'':'sm'}"
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-say],[data-slow]'); if(!b) return; e.stopPropagation(); if(b.dataset.say!=null) say(b.dataset.say); else say(b.dataset.slow,{slow:true}); },true);
 function optionGrid(area, opts, onPick, {cls='',render=o=>esc(o.label)}={}){
   const g=el('div',{class:'opts '+cls}); let sel=null;
-  opts.forEach(o=>{ const b=el('button',{class:'opt'+(o.pic?' pic':'')},render(o)); b.onclick=()=>{ g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=o; onPick&&onPick(o); ready(); }; g.appendChild(b); });
+  opts.forEach(o=>{ const b=el('button',{class:'opt'+(o.pic?' pic':'')},render(o)); if(typeof o.label==='string') b.dataset.k=o.label; b.onclick=()=>{ g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=o; onPick&&onPick(o); ready(); }; g.appendChild(b); });
   area.appendChild(g);
   return ()=>sel;
 }
@@ -833,6 +909,21 @@ const RENDER={
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  board(ex,a){
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="board"><div class="bt">🚌 ${esc(BOARD.title)}</div><div class="br bh"><span>Línea</span><span>Destino</span><span>Salida</span></div>${BOARD.rows.map(r=>`<div class="br"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('')}</div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Línea = line (route number), Destino = destination, Salida = departure.'));
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  dir(ex,a){
+    const it=ex.item;
+    a.innerHTML=`<div class="prompt">Which way?</div><div class="speech">${canListen()?`<button class="speak sm" data-say="${esc(it.es)}">🔊</button>`:''}<div class="bubble">${esc(it.es)}</div></div>`;
+    if(canListen()) say(it.es);
+    const A={u:'M50 88 V22 M28 44 L50 22 L72 44',r:'M14 52 H80 M58 30 L80 52 L58 74',l:'M86 52 H20 M42 30 L20 52 L42 74',d:'M50 16 V80 M28 58 L50 80 L72 58'};
+    const opts=shuffle(['u','r','l','d']).map(k=>({label:k}));
+    const sel=optionGrid(a,opts,null,{cls:'g2',render:o=>`<svg viewBox="0 0 100 100" width="84" height="84" style="display:block;margin:0 auto"><path d="${A[o.label]}" fill="none" stroke="#f5b82e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`});
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===it.dir, correct:it.es+' = '+it.en}; };
   },
   tiles(ex,a){ tileEx(ex,a,'es'); },
   tiles_rev(ex,a){ tileEx(ex,a,'en'); },
@@ -1192,7 +1283,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.4 · units 1–3 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.5 · units 1–4 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
