@@ -147,6 +147,14 @@ nav.bottom button.on span{filter:none}
 /* results */
 .result{text-align:center;padding-top:30px}
 .result .bigem{font-size:80px}
+.pico{display:block;object-fit:contain;pointer-events:none;user-select:none}
+.result .pico{width:170px;height:170px;margin:0 auto 6px;animation:hop .6s ease-out}
+@keyframes hop{0%{transform:translateY(30px) scale(.8);opacity:0}60%{transform:translateY(-8px)}100%{transform:none;opacity:1}}
+.fbrow{display:flex;gap:12px;align-items:center}.fbrow .pico{width:64px;height:64px;flex:none;animation:hop .35s ease-out}
+.hello{display:flex;align-items:center;gap:6px;padding:4px 4px 0}.hello .pico{width:96px;height:96px;flex:none}
+.hello h2{font-size:30px}.hello .muted{font-size:15px}
+.cardpico{width:78px;height:78px;flex:none}
+@media (prefers-reduced-motion:reduce){.result .pico,.fbrow .pico{animation:none}}
 .stats{display:flex;gap:10px;margin:22px 0}
 .stat{flex:1;border:2px solid var(--line);border-radius:14px;padding:12px 6px}
 .stat b{display:block;font-family:'Barlow Condensed';font-size:28px}
@@ -630,6 +638,7 @@ function signSVG(s){
 }
 function splitTwo(t){ const w=t.split(' '); let best=1,bd=1e9; for(let i=1;i<w.length;i++){ const a=w.slice(0,i).join(' ').length,b=w.slice(i).join(' ').length; if(Math.abs(a-b)<bd){bd=Math.abs(a-b);best=i;} } return [w.slice(0,best).join(' '),w.slice(best).join(' ')]; }
 
+const pico=(p,cls='')=>`<img class="pico ${cls}" src="img/pico-${p}.webp" alt="" loading="lazy">`;
 /* =================== session runner =================== */
 let SES=null;
 function startSession(kind, queue, meta={}){
@@ -678,7 +687,7 @@ function showResult(r){
   if(!r.ok && r.correct) h+=`<div class="fbx">Answer: <b>${esc(r.correct)}</b>${r.correctEn?` <span class="muted">(${esc(r.correctEn)})</span>`:''}</div>`;
   if(r.note) h+=`<div class="fbx">${esc(r.note)}</div>`;
   if(r.ok && r.correctEn && ex.type!=='match') h+=`<div class="fbx muted">${esc(r.correct||'')} = ${esc(r.correctEn)}</div>`;
-  $('#fbBox').innerHTML=h;
+  $('#fbBox').innerHTML=`<div class="fbrow">${pico(r.ok?pick(['celebrate','celebrate','wave']):'encourage')}<div style="flex:1">${h}</div></div>`;
   const btn=$('#checkBtn'); btn.disabled=false; btn.textContent='Continue'; btn.className='btn full '+(r.ok?'green':'red');
   if(r.sayIt) say(r.sayIt);
 }
@@ -697,10 +706,10 @@ function finish(){
   const wk=weekInfo();
   const area=$('#exArea'); $('#lsBar').style.width='100%';
   const title = isTest ? (passed?'Unit passed!':'Nearly there') : ses.kind==='lesson' ? 'Lesson done!' : 'Practice done!';
-  const em = isTest ? (passed?'🏆':'💪') : pick(['🎉','🌞','⭐','🙌']);
+  const em = pico(isTest ? (passed?'trophy':'encourage') : wk.count>=S.set.goal ? 'sunglasses' : 'celebrate');
   const sub = isTest && !passed ? `You got ${pct}%. You need 75% to pass. Have another go whenever you like. Nothing is lost.` :
     wk.count>=S.set.goal ? `Weekly goal done (${wk.count}/${S.set.goal} days). Anything extra is a bonus.` : `${wk.count} of ${S.set.goal} days this week.`;
-  area.innerHTML=`<div class="result"><div class="bigem">${em}</div><h1 style="font-size:40px">${title}</h1><p class="muted">${esc(sub)}</p>
+  area.innerHTML=`<div class="result">${em}<h1 style="font-size:40px">${title}</h1><p class="muted">${esc(sub)}</p>
    <div class="stats"><div class="stat"><span class="muted small">XP</span><b style="color:var(--sun)">+${xp}</b></div><div class="stat"><span class="muted small">Accuracy</span><b style="color:var(--green)">${pct}%</b></div><div class="stat"><span class="muted small">Words</span><b>${ses.seenIds.size}</b></div></div>
    ${weekHTML(wk)}</div>`;
   $('#foot').className=''; $('#fbBox').innerHTML='';
@@ -899,8 +908,10 @@ function nextLesson(){ for(const u of COURSE){ if(!unitUnlocked(u)) return null;
 function renderLearn(){
   const w=weekInfo(); const due=dueItems().length; const lp=lastPractice(); const gap= lp? daysBetween(lp,today()):0;
   const goalMet=w.count>=S.set.goal;
-  let h=`<div class="card"><div class="row"><div><h3 style="font-size:22px">This week</h3><div class="muted small">${goalMet?`Goal done: ${w.count}/${S.set.goal} days 🎉`:`${w.count} of ${S.set.goal} days · no streaks, no pressure`}</div></div><div class="sp"></div><div class="chip">📚 ${learnedIds().length} words</div></div>${weekHTML(w)}</div>`;
-  if(lp && gap>=3 && due>0) h+=`<div class="card" style="border-color:#3d3311;background:#16140b"><h3 style="font-size:22px">Welcome back 👋</h3><p class="muted" style="margin:6px 0 12px">A quick catch-up of ${Math.min(due,10)} words you might be forgetting. About 3 minutes.</p><button class="btn full" id="catchBtn">Start catch-up</button></div>`;
+  const hr=new Date().getHours(); const g = hr<5||hr>=21 ? ['¡Buenas noches!','Good evening'] : hr<14 ? ['¡Buenos días!','Good morning'] : ['¡Buenas tardes!','Good afternoon'];
+  let h=`<div class="hello">${pico(hr>=21||hr<5?'coffee':'wave')}<div><h2>${g[0]} <button class="speak sm" data-say="${g[0]}" style="width:34px;height:34px;font-size:16px;vertical-align:middle">🔊</button></h2><div class="muted">${g[1]}${hr>=21||hr<5?'. Night shift coffee break?':''}</div></div></div>`;
+  h+=`<div class="card"><div class="row"><div><h3 style="font-size:22px">This week</h3><div class="muted small">${goalMet?`Goal done: ${w.count}/${S.set.goal} days 🎉`:`${w.count} of ${S.set.goal} days · no streaks, no pressure`}</div></div><div class="sp"></div><div class="chip">📚 ${learnedIds().length} words</div></div>${weekHTML(w)}</div>`;
+  if(lp && gap>=3 && due>0) h+=`<div class="card" style="border-color:#3d3311;background:#16140b"><div class="row">${pico('relax','cardpico')}<h3 style="font-size:22px">Welcome back! Pico kept your seat warm</h3></div><p class="muted" style="margin:6px 0 12px">A quick catch-up of ${Math.min(due,10)} words you might be forgetting. About 3 minutes.</p><button class="btn full" id="catchBtn">Start catch-up</button></div>`;
   else if(due>=6) h+=`<div class="card row"><div><b>${due} words ready to review</b><div class="muted small">Keeps them fresh in your head</div></div><div class="sp"></div><button class="btn ghost" id="catchBtn" style="font-size:17px;padding:10px 14px">Review</button></div>`;
   const nx=nextLesson();
   COURSE.forEach(u=>{
@@ -927,7 +938,7 @@ function openLessonSheet(l){
   const u=l.unit;
   if(!lessonUnlocked(l)){ toast(unitUnlocked(u)?'Finish the lesson before this one first':'Pass the unit before this one, or test out of it'); return; }
   const words=l.itemObjs.filter(i=>!i.s);
-  const {v,s}=sheet(`<div class="muted small">UNIT ${u.index+1} · LESSON ${l.index+1}</div><h2 style="font-size:30px">${esc(l.title)}</h2>
+  const {v,s}=sheet(`<div class="row"><div class="sp"><div class="muted small">UNIT ${u.index+1} · LESSON ${l.index+1}</div><h2 style="font-size:30px">${esc(l.title)}</h2></div>${pico('map','cardpico')}</div>
     <div class="wordchips">${words.map(w=>`<span class="chip">${esc(w.es)}</span>`).join('')}</div>
     ${S.done[l.id]?`<p class="muted small" style="margin-top:0">Done ${S.done[l.id]}× · doing it again is a good refresher.</p>`:'<p class="muted small" style="margin-top:0">About 5 minutes.</p>'}
     <button class="btn full" id="goL">${S.done[l.id]?'Practise again':'Start lesson'}</button>`);
@@ -936,7 +947,7 @@ function openLessonSheet(l){
 function openTestSheet(u){
   if(!unitUnlocked(u)){ toast('Pass the unit before this one first'); return; }
   const tested=unitLessonsDone(u);
-  const {v,s}=sheet(`<div style="font-size:50px">🏆</div><h2 style="font-size:30px">Unit ${u.index+1} check</h2>
+  const {v,s}=sheet(`${pico('trophy','cardpico')}<h2 style="font-size:30px">Unit ${u.index+1} check</h2>
     <p class="muted">${tested?'Mixed questions from the whole unit. Get 75% to unlock the next unit.':'Know this already? Pass this check (75%) to skip ahead. It marks the unit\'s lessons as done.'} No hearts, no penalties. Retry any time.</p>
     <button class="btn full" id="goT">Start check</button>`);
   s.querySelector('#goT').onclick=()=>{ v.remove(); startSession('test',genTest(u),{unit:u.id}); };
@@ -947,7 +958,7 @@ function renderPractise(){
   const due=dueItems(); const learned=learnedIds();
   let h=`<h1 style="font-size:32px;margin:6px 0 14px">Practise</h1>`;
   if(!learned.length){ $('#tab-practise').innerHTML=h+`<div class="card muted">Do your first lesson and your words will appear here for practice.</div>`; return; }
-  h+=`<div class="card"><h3 style="font-size:22px">🔁 Review due words</h3><p class="muted small">${due.length?`${due.length} word${due.length>1?'s':''} ready. Spaced out so they stick.`:'Nothing due. You\'re up to date!'}</p><button class="btn full" id="pRev" ${due.length?'':'disabled'}>Review ${Math.min(due.length,12)||''}</button></div>
+  h+=`<div class="card"><h3 style="font-size:22px">🔁 Review due words</h3><p class="muted small">${due.length?`${due.length} word${due.length>1?'s':''} ready. Spaced out so they stick.`:'Nothing due. You\'re up to date! 😎'}</p><button class="btn full" id="pRev" ${due.length?'':'disabled'}>Review ${Math.min(due.length,12)||''}</button></div>
   <div class="card"><h3 style="font-size:22px">💪 Weakest words</h3><p class="muted small">The ones you've got wrong most</p><button class="btn ghost full" id="pWeak">Practise</button></div>
   <div class="card"><h3 style="font-size:22px">🎧 Listening workout</h3><p class="muted small">Ears only: hear it, pick it, type it</p><button class="btn ghost full" id="pEar" ${canListen()?'':'disabled'}>Start</button></div>`;
   if(S.pb.length) h+=`<div class="card"><h3 style="font-size:22px">⭐ My phrases</h3><p class="muted small">${S.pb.length} saved from the translator</p><button class="btn ghost full" id="pPb">Practise</button></div>`;
@@ -1014,7 +1025,7 @@ function keyMissingHTML(){ return `<div class="card" style="border-color:#3d3311
 let trDir='en', trSeg='tr', lastTr=null;
 function renderTranslate(){
   const t=$('#tab-translate');
-  let h=`<h1 style="font-size:32px;margin:6px 0 14px">Translate</h1><div class="seg"><button data-seg="tr" class="${trSeg==='tr'?'on':''}">Translator</button><button data-seg="pb" class="${trSeg==='pb'?'on':''}">My phrases (${S.pb.length})</button></div>`;
+  let h=`<div class="row" style="margin:0 0 10px">${pico('map','cardpico')}<h1 style="font-size:32px">Translate</h1></div><div class="seg"><button data-seg="tr" class="${trSeg==='tr'?'on':''}">Translator</button><button data-seg="pb" class="${trSeg==='pb'?'on':''}">My phrases (${S.pb.length})</button></div>`;
   if(trSeg==='tr'){
     if(!geminiKey()) h+=keyMissingHTML();
     h+=`<div class="seg" style="margin-bottom:10px"><button data-dir="en" class="${trDir==='en'?'on':''}">English → Spanish</button><button data-dir="es" class="${trDir==='es'?'on':''}">Spanish → English</button></div>
@@ -1077,7 +1088,7 @@ function renderChat(){
   const t=$('#tab-chat');
   if(!CHAT){
     $('.chatbar')&&$('.chatbar').remove();
-    t.innerHTML=`<h1 style="font-size:32px;margin:6px 0 4px">Chat practice</h1><p class="muted" style="margin:0 0 14px">Role-play real situations. Reply by voice or typing. Write in English if you're stuck and it will show you the Spanish.</p>
+    t.innerHTML=`<div class="row" style="margin:0 0 4px">${pico('coffee','cardpico')}<h1 style="font-size:32px">Chat practice</h1></div><p class="muted" style="margin:0 0 14px">Role-play real situations. Reply by voice or typing. Write in English if you're stuck and it will show you the Spanish.</p>
     ${geminiKey()?'':keyMissingHTML()}
     <div class="seg"><button data-lv="easy" class="${(S.set.chatLv||'easy')==='easy'?'on':''}">Easy</button><button data-lv="normal" class="${S.set.chatLv==='normal'?'on':''}">Normal</button></div>
     <div class="scen">${SCENES.map(s=>`<button data-sc="${s[0]}"><div class="e">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></button>`).join('')}</div>`;
@@ -1168,7 +1179,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.2 · units 1–3 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.3 · units 1–3 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
