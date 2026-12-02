@@ -147,7 +147,8 @@ nav.bottom button.on span{filter:none}
 .board{background:#0c0d0f;border:6px solid #2b2f36;border-radius:10px;padding:10px 12px;margin-bottom:16px;font-family:'Barlow Condensed';color:#ffb52e}
 .board .bt{color:#fff;font-size:18px;margin-bottom:6px}
 .board .br{display:grid;grid-template-columns:56px 1fr 64px;font-size:21px;padding:3px 0;border-top:1px solid #22252b;letter-spacing:.6px}
-.board .br span:last-child{text-align:right}.board .bh{color:#8a92a3;font-size:15px;border-top:0}
+.board .br span:last-child{text-align:right}
+.board.fl .br{grid-template-columns:66px 1fr 44px 96px;font-size:16px;gap:4px;align-items:start}.board.fl .br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board.fl .br span:last-child{white-space:normal;line-height:1.15}.board .bh{color:#8a92a3;font-size:15px;border-top:0}
 .menu h3{text-align:center;font-size:24px;color:#ffe9a8;margin-bottom:8px}
 .menu .mr{display:flex;justify-content:space-between;font-size:20px;padding:3px 0;border-bottom:1px dotted rgba(255,255,255,.15)}
 
@@ -614,12 +615,63 @@ const COURSE = [
     ['¿Puedo dejar la maleta aquí?','Can I leave the suitcase here?','',{s:1,alt:['puedo dejar la maleta aqui'],enAlt:['Can I leave my suitcase here?']}],
     ['Tenemos todo incluido','We have all inclusive','',{s:1,enAlt:['We\'re all inclusive','We have all-inclusive']}]
   ], signs:[['PISCINA','Swimming pool','info'],['ASCENSOR','Lift','info'],['PROHIBIDO RESERVAR TUMBONAS','No reserving sun loungers','ban'],['SALIDA DE EMERGENCIA','Emergency exit','exit']], hotelcard:true}
+  ]},
+{ id:'u8', title:'Airport & travel', sub:'Check-in, flights, car hire & lost luggage', em:'✈️', col:'#5b8cff',
+  lessons:[
+  { id:'u8l1', title:'Checking in', items:[
+    ['el vuelo','the flight','el VWEH-lo'],
+    ['la tarjeta de embarque','the boarding pass','la tar-HEH-ta deh em-BAR-keh',{enAlt:['the boarding card','boarding pass']}],
+    ['el equipaje de mano','hand luggage','el eh-kee-PA-heh deh MA-no',{enAlt:['the hand luggage','cabin bag','carry-on']}],
+    ['facturar','to check in a bag','fak-too-RAR',{enAlt:['to check in','check in a bag','to check a bag'],tip:'Facturar la maleta = put your suitcase in the hold.'}],
+    ['la puerta','the gate','la PWER-ta',{enAlt:['the door'],tip:'Means both door and (at the airport) gate.'}],
+    ['el asiento','the seat','el a-SYEN-to'],
+    ['ventanilla','window','ven-ta-NEE-ya',{enAlt:['window seat','a window seat']}],
+    ['pasillo','aisle','pa-SEE-yo',{enAlt:['aisle seat','an aisle seat','corridor']}],
+    ['¿Dónde está la puerta doce?','Where is gate twelve?','',{s:1,alt:['donde esta la puerta doce'],enAlt:['Where is gate 12?']}],
+    ['Solo llevo equipaje de mano','I only have hand luggage','',{s:1,enAlt:['I only have hand baggage','I\'ve only got hand luggage']}],
+    ['Quisiera un asiento de ventanilla','I would like a window seat','',{s:1,enAlt:['I\'d like a window seat']}]
+  ], signs:[['FACTURACIÓN','Check-in','info'],['CONTROL DE SEGURIDAD','Security','info'],['PUERTAS 1–20','Gates 1–20','road']]},
+  { id:'u8l2', title:'Flights & delays', items:[
+    ['retrasado','delayed','reh-tra-SA-do'],
+    ['cancelado','cancelled','kan-seh-LA-do',{enAlt:['canceled']}],
+    ['a tiempo','on time','a TYEM-po'],
+    ['el embarque','boarding','el em-BAR-keh',{enAlt:['the boarding']}],
+    ['última llamada','last call','OOL-tee-ma ya-MA-da',{alt:['ultima llamada'],enAlt:['final call']}],
+    ['el control de seguridad','security','el kon-TROL deh seh-goo-ree-DAD',{enAlt:['the security check','security control']}],
+    ['¿a qué hora sale el vuelo?','what time does the flight leave?','a keh O-ra SA-leh el VWEH-lo',{alt:['a que hora sale el vuelo'],enAlt:['when does the flight leave?']}],
+    ['El vuelo está retrasado','The flight is delayed','',{s:1,alt:['el vuelo esta retrasado']}],
+    ['¿Está cancelado el vuelo?','Is the flight cancelled?','',{s:1,alt:['esta cancelado el vuelo'],enAlt:['Is the flight canceled?']}],
+    ['Última llamada para Bristol','Last call for Bristol','',{s:1,alt:['ultima llamada para bristol'],enAlt:['Final call for Bristol']}]
+  ], signs:[['EMBARQUE','Boarding','info'],['SALIDAS','Departures','info']], flights:true},
+  { id:'u8l3', title:'Hiring a car', items:[
+    ['el carné de conducir','driving licence','el kar-NEH deh kon-doo-SEER',{alt:['el carne de conducir'],enAlt:['the driving licence','driver\'s license','the driving license']}],
+    ['el seguro','insurance','el seh-GOO-ro',{enAlt:['the insurance']}],
+    ['la tarjeta de crédito','credit card','la tar-HEH-ta deh KREH-dee-to',{alt:['la tarjeta de credito'],enAlt:['the credit card']}],
+    ['lleno','full','YEH-no',{enAlt:['full tank'],tip:'At the pump just say "lleno, por favor" to fill up.'}],
+    ['la gasolina','petrol','la ga-so-LEE-na',{enAlt:['the petrol','gas','gasoline']}],
+    ['devolver el coche','to return the car','deh-vol-VER el KO-cheh',{enAlt:['return the car','to give back the car']}],
+    ['¿está incluido?','is it included?','es-TA een-kloo-EE-do',{alt:['esta incluido']}],
+    ['Aquí tiene mi carné de conducir','Here is my driving licence','',{s:1,alt:['aqui tiene mi carne de conducir'],enAlt:['Here\'s my driving licence','Here you are, my driving licence']}],
+    ['¿Está incluido el seguro?','Is the insurance included?','',{s:1,alt:['esta incluido el seguro']}],
+    ['Lleno, por favor','Fill it up, please','',{s:1,enAlt:['Full, please','Full tank, please']}]
+  ], signs:[['ALQUILER DE COCHES','Car hire','road'],['DEVOLUCIÓN DE COCHES','Car returns','road']]},
+  { id:'u8l4', title:'Arriving & lost things', items:[
+    ['he perdido…','I\'ve lost…','eh per-DEE-do',{alt:['he perdido'],enAlt:['I have lost…']}],
+    ['el móvil','mobile phone','el MO-veel',{alt:['el movil'],enAlt:['the mobile','the phone','mobile']}],
+    ['la recogida de equipajes','baggage reclaim','la reh-ko-HEE-da deh eh-kee-PA-hes',{enAlt:['the baggage reclaim','luggage collection']}],
+    ['la aduana','customs','la a-DWA-na',{enAlt:['the customs']}],
+    ['la salida','the exit','la sa-LEE-da',{enAlt:['the way out','exit']}],
+    ['no ha llegado','it hasn\'t arrived','no a yeh-GA-do',{enAlt:['it has not arrived','hasn\'t arrived']}],
+    ['¡bienvenido!','welcome!','byen-veh-NEE-do',{alt:['bienvenido'],tip:'To a woman: bienvenida. To a group: bienvenidos.'}],
+    ['He perdido mi pasaporte','I\'ve lost my passport','',{s:1,enAlt:['I have lost my passport']}],
+    ['Mi maleta no ha llegado','My suitcase hasn\'t arrived','',{s:1,enAlt:['My suitcase has not arrived','My case hasn\'t arrived']}],
+    ['Perdón, ¿dónde está la salida?','Excuse me, where is the exit?','',{s:1,alt:['perdon donde esta la salida'],enAlt:['Sorry, where is the exit?','Excuse me, where\'s the exit?']}]
+  ], signs:[['RECOGIDA DE EQUIPAJES','Baggage reclaim','info'],['ADUANA','Customs','info'],['OBJETOS PERDIDOS','Lost property','info']]}
   ]}
 ];
 
 /* Units still to write — shown on the map as coming soon */
 const COMING = [
-  ['Airport & travel','Check-in, gates, car hire','✈️'],
   ['Beach & weather','Sun, sea, sunbeds & forecasts','🏖️'],
   ['Small talk','Family, work, likes & plans','💬'],
   ['Help & health','Pharmacy, doctor, emergencies','💊'],
@@ -642,6 +694,10 @@ const RECEIPT = { title:'SUPERMERCADO EL SOL', rows:[['Plátanos 1 kg','1,95'],[
 /* Hotel information card used for reading exercises */
 const HOTELCARD = { title:'Hotel Las Palmeras', rows:[['Desayuno','7:30 – 10:30 · Restaurante'],['Piscina','9:00 – 19:00'],['Salida','antes de las 12:00'],['Recepción','24 horas'],['WiFi','HotelPalmeras'],['Contraseña','playa2027']],
   qs:[['What time does breakfast finish?','10:30',['7:30','12:00','19:00']],['What is the wifi password?','playa2027',['HotelPalmeras','24horas','Palmeras2027']],['When do you have to check out?','Before 12:00',['After 12:00','Before 10:30','At 19:00']],['When does the pool close?','7 pm',['9 am','10:30 am','Midnight']],['When is reception open?','24 hours a day',['Only mornings','9:00 – 19:00','Only at check-in']]] };
+
+/* Airport departures board used for reading exercises */
+const FLIGHTS = { title:'Aeropuerto Tenerife Sur · Salidas', rows:[['EZY 6214','Bristol','14:05','Embarque'],['EZY 8102','Gatwick','14:40','Retrasado 15:30'],['VY 3021','Madrid','15:10','A tiempo'],['FR 4417','Manchester','15:25','Cancelado'],['BA 2645','Heathrow','16:00','Puerta 14']],
+  qs:[['What is happening with the Manchester flight?','It\'s cancelled',['It\'s boarding','It\'s on time','It\'s delayed']],['What is the Gatwick flight\'s status?','Delayed until 15:30',['Boarding now','Cancelled','On time']],['Which flight is boarding now?','Bristol',['Madrid','Manchester','Heathrow']],['Which flight is on time?','Madrid',['Manchester','Gatwick','Bristol']],['Which gate is the Heathrow flight?','Gate 14',['Gate 4','Gate 16','Gate 40']]] };
 
 /* The café menu used for reading exercises */
 const MENU = { title:'Bar Las Olas', rows:[
@@ -858,6 +914,7 @@ function genLesson(l){
   if(l.setmenu) setMenuQs(2).forEach(q=>rest.push(q));
   if(l.receipt) receiptQs(2).forEach(q=>rest.push(q));
   if(l.hotelcard) hotelQs(1).forEach(q=>rest.push(q));
+  if(l.flights) flightQs(2).forEach(q=>rest.push(q));
   return intro.concat(shuffle(rest));
 }
 function genReview(ids, n=12){
@@ -879,8 +936,10 @@ function genTest(u){
   if(u.lessons.some(l=>l.setmenu)) q.push(setMenuQs(1)[0]);
   if(u.lessons.some(l=>l.receipt)) q.push(receiptQs(1)[0]);
   if(u.lessons.some(l=>l.hotelcard)) q.push(hotelQs(1)[0]);
+  if(u.lessons.some(l=>l.flights)) q.push(flightQs(1)[0]);
   return shuffle(q);
 }
+function flightQs(n){ return shuffle(FLIGHTS.qs).slice(0,n).map(([q,a,d])=>({type:'flights',q,a,opts:shuffle([a,...d])})); }
 function hotelQs(n){ return shuffle(HOTELCARD.qs).slice(0,n).map(([q,a,d])=>({type:'hotelcard',q,a,opts:shuffle([a,...d])})); }
 function receiptQs(n){ return shuffle(RECEIPT.qs).slice(0,n).map(([q,a,d])=>({type:'receipt',q,a,opts:shuffle([a,...d])})); }
 function setMenuQs(n){
@@ -1118,6 +1177,14 @@ const RENDER={
   menu(ex,a){
     a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="menu"><h3>${esc(MENU.title)}</h3>${MENU.rows.map(r=>`<div class="mr"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:'g2'});
+    getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
+  },
+  flights(ex,a){
+    const F=FLIGHTS; const col=s=>/Cancel/.test(s)?'#ff5c5c':/Retras/.test(s)?'#ffb52e':/Embarque/.test(s)?'#3ecf7a':'#cfd6e4';
+    a.innerHTML=`<div class="prompt">${esc(ex.q)}</div><div class="board fl"><div class="bt">✈️ ${esc(F.title)}</div><div class="br bh"><span>Vuelo</span><span>Destino</span><span>Hora</span><span>Estado</span></div>
+      ${F.rows.map(r=>`<div class="br"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span style="color:${col(r[3])}">${esc(r[3])}</span></div>`).join('')}</div>`;
+    const sel=optionGrid(a,ex.opts.map(o=>({label:o})),null,{cls:ex.opts.some(o=>o.length>16)?'':'g2'});
+    a.appendChild(el('div',{class:'tip'},'💡 Embarque = boarding, Retrasado = delayed, Cancelado = cancelled, A tiempo = on time, Puerta = gate.'));
     getAnswer=()=>{ const x=sel(); return {ok:x.label===ex.a, correct:ex.a}; };
   },
   hotelcard(ex,a){
@@ -1608,7 +1675,7 @@ function renderSettings(){
     <div class="row"><button class="btn ghost" id="sExp" style="font-size:17px">Back up</button><button class="btn ghost" id="sImp" style="font-size:17px">Restore</button></div>
     <input type="file" id="sFile" accept=".json" class="hide">
     <button class="btn red full" id="sReset" style="margin-top:16px;font-size:17px">Reset all progress</button></div>
-  <p class="muted small" style="text-align:center">Poco a Poco v1.8 · units 1–7 of 12</p>`;
+  <p class="muted small" style="text-align:center">Poco a Poco v1.9 · units 1–8 of 12</p>`;
   $('#sBack').onclick=()=>showTab(prevTab||'learn');
   t.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.set.goal=+b.dataset.goal; save(); renderSettings(); });
   t.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ S.set.accent=b.dataset.acc; S.set.voice=''; save(); renderSettings(); say('Muchas gracias, hasta luego'); });
