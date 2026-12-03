@@ -1706,16 +1706,19 @@ async function listModels(key){
     MODEL_LIST=ok.map(m=>m.name.replace('models/','')); return MODEL_LIST; }catch(e){ return []; }
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function gemini(system, contents, {temp=0.6}={}){
+let NO_THINK=false;
+async function gemini(system, contents, {temp=0.6, think='low', timeout=90000}={}){
   const key=geminiKey(); if(!key) throw new Error('NOKEY');
   if(!navigator.onLine) throw new Error('You\'re offline. The translator and chat need a connection.');
   const tried=new Set(); let model=S.set.model||DEFAULT_MODEL; let lastErr='';
   for(let attempt=0;attempt<8;attempt++){
     tried.add(model);
-    let res;
-    try{ res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:temp,responseMimeType:'application/json'}})}); }
-    catch(e){ lastErr='Network problem reaching Gemini.'; await sleep(800); continue; }
+    let res; const gc={temperature:temp,responseMimeType:'application/json'}; if(think&&!NO_THINK) gc.thinkingConfig={thinkingLevel:think};
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),timeout);
+    try{ res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:ctl.signal,
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:gc})}); }
+    catch(e){ clearTimeout(tm); if(e.name==='AbortError') throw new Error('Gemini took too long – try again.'); lastErr='Network problem reaching Gemini.'; await sleep(800); continue; }
+    clearTimeout(tm);
     if(res.ok){
       const d=await res.json(); const parts=(d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[];
       try{ const u=d.usageMetadata||{}; const mk=today().slice(0,7); S.usage=S.usage||{}; const m=S.usage[mk]=S.usage[mk]||{calls:0,inp:0,out:0,photos:0};
@@ -1726,6 +1729,7 @@ async function gemini(system, contents, {temp=0.6}={}){
       try{ return JSON.parse(txt); }catch(e){ const m=txt.match(/\{[\s\S]*\}/); if(m) return JSON.parse(m[0]); throw new Error('Unexpected reply from Gemini. Try again.'); }
     }
     let m=''; try{ m=(await res.json()).error.message; }catch(e){}
+    if(res.status===400&&/thinking/i.test(m)&&!NO_THINK){ NO_THINK=true; tried.delete(model); continue; }
     if(res.status===400&&/api key/i.test(m) || res.status===401 || res.status===403) throw new Error('Gemini rejected the key: '+(m||res.status));
     lastErr = res.status===429 ? 'Gemini\'s free-tier limit was hit. Wait a minute and try again.' : res.status>=500 ? 'Gemini is very busy right now.' : 'Gemini error '+res.status+(m?': '+m:'');
     // busy on the first try: wait a moment and retry the same model once
